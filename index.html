@@ -369,12 +369,34 @@
     .thumb img.rot-90 { --r: 90deg; }
     .thumb img.rot-270 { --r: 270deg; }
 
-    .corner-btn {
-      position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 9px;
-      background: rgba(255, 255, 255, .94); color: var(--danger); display: grid; place-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .18); opacity: 0; transition: opacity .15s; font-size: .85rem;
+    /* Long press se chunna */
+    .thumb { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: transform .15s, border-color .15s; }
+    .thumb img { -webkit-user-drag: none; }
+    .pick {
+      position: absolute; top: 8px; left: 8px; width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; font-size: .72rem; color: transparent;
+      background: rgba(255, 255, 255, .85); border: 2px solid rgba(255, 255, 255, .95);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .3); opacity: 0; transition: opacity .15s, background .15s;
     }
-    .thumb:hover .corner-btn, .thumb:focus-within .corner-btn { opacity: 1; }
+    .thumb:hover .pick, .thumb:focus-visible .pick, .thumbs.selecting .pick { opacity: 1; }
+    .thumbs.selecting .pick { background: rgba(255, 255, 255, .7); }
+    .thumbs.selecting { margin-bottom: 84px; }
+    .thumb.picked { border: 3px solid var(--bahi); transform: scale(.96); }
+    .thumb.picked .pick { background: var(--bahi); border-color: #fff; color: #fff; opacity: 1; }
+    .thumb.picked img { opacity: .85; }
+
+    .selbar {
+      position: fixed; left: 50%; bottom: calc(20px + var(--safe-b)); z-index: 900;
+      display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 16px;
+      background: var(--ink); color: #fff; border-radius: 16px; box-shadow: var(--shadow-pop);
+      transform: translate(-50%, calc(100% + 60px)); visibility: hidden;
+      transition: transform .22s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .22s;
+    }
+    .selbar.show { transform: translate(-50%, 0); visibility: visible; transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+    .selbar .txt { font-weight: 600; margin-right: 8px; white-space: nowrap; }
+    .selbar .btn { min-height: 40px; padding: 0 14px; }
+    .selbar .btn-ghost { background: rgba(255, 255, 255, .1); border: 0; color: #fff; }
+    .selbar .btn-ghost:hover { background: rgba(255, 255, 255, .18); }
 
     .photo-drop {
       grid-column: 1 / -1; display: grid; place-items: center; gap: 6px; padding: 30px 16px; text-align: center;
@@ -538,6 +560,8 @@
       .photos-actions .btn { flex: 1; }
       .thumbs { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
       .drop-hint { display: none; }
+      .selbar { width: calc(100% - 20px); }
+      .selbar .txt { margin-right: auto; }
       .sheet-backdrop { place-items: end center; padding: 12px 12px calc(12px + var(--safe-b)); }
       .sheet { max-width: none; height: min(600px, 80dvh); }
       .upload-card { left: 12px; right: 12px; width: auto; bottom: calc(16px + var(--safe-b)); }
@@ -547,7 +571,8 @@
       .v-btn { width: 40px; height: 40px; }
     }
     @media (hover: none) {
-      .corner-btn { opacity: 1; }
+      .thumb:hover .pick { opacity: 0; }
+      .thumbs.selecting .thumb .pick, .thumb.picked .pick { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -712,13 +737,20 @@
               </div>
             </div>
             <div class="thumbs" id="dayGrid"></div>
-            <p class="drop-hint"><i class="fa-regular fa-keyboard"></i>Photo yahan drag karein ya Ctrl+V se paste karein. ↑↓ se entries, ← → se din, N se nayi entry, C se calendar.</p>
+            <p class="drop-hint"><i class="fa-regular fa-keyboard"></i>Photo ko der tak dabakar chunein, fir ek saath delete karein. Photo yahan drag ya Ctrl+V se paste bhi kar sakte hain. ↑↓ entries, ← → din, N nayi entry, C calendar.</p>
           </section>
         </article>
       </div>
     </section>
 
     <button class="fab" data-action="new" aria-label="Nayi entry"><i class="fa-solid fa-plus"></i></button>
+
+    <div class="selbar" id="selBar" role="region" aria-label="Chuni hui photos">
+      <span class="txt" id="selText"></span>
+      <button class="btn btn-ghost" id="selAll">Sab chunein</button>
+      <button class="btn btn-danger" id="selDelete" aria-label="Chuni photos delete karein"><i class="fa-solid fa-trash-can"></i></button>
+      <button class="btn btn-ghost" id="selClear" aria-label="Chunna band karein"><i class="fa-solid fa-xmark"></i></button>
+    </div>
   </div>
 
   <!-- ===================== CALENDAR (floating) ===================== -->
@@ -870,6 +902,7 @@
       diary: {},            // date -> [{key,url,rot,ts}]
       notes: {},            // date -> {text, ts}
       q: '',                // search
+      selPhotos: new Set(), // long press se chuni photos
       listeners: []
     };
     let freshLogin = false;
@@ -1158,7 +1191,7 @@
       if (msg) toast(msg, 'info', 5000);
     }
     function resetState() {
-      S.diary = {}; S.notes = {}; S.q = '';
+      S.diary = {}; S.notes = {}; S.q = ''; S.selPhotos.clear();
       S.pinHash = null; S.locked = false; S.changingPin = false;
       clearTimeout(noteTimer); noteDirty = false; notePendingDate = null;
       S.selectedDate = todayKey();
@@ -1369,7 +1402,7 @@
       if (on) { $('#detailScroll').scrollTop = 0; autoGrow(); }
       else { const r = $(`.entry[data-date="${S.selectedDate}"]`); if (r) { r.scrollIntoView({ block: 'nearest' }); r.focus({ preventScroll: true }); } }
     }
-    $('#backBtn').addEventListener('click', () => { flushNote(); setMobileDetail(false); });
+    $('#backBtn').addEventListener('click', () => { if (S.selPhotos.size) { clearPhotoSel(); return; } flushNote(); setMobileDetail(false); });
     $('#todayBtn').addEventListener('click', () => openEntry(todayKey()));
     $('#prevDay').addEventListener('click', () => shiftDay(-1));
     $('#nextDay').addEventListener('click', () => shiftDay(1));
@@ -1382,7 +1415,7 @@
       const sub = $('#pageSub');
       sub.replaceChildren(`${weekday(k)}, ${d.getFullYear()}`);
       const rel = relLabel(k); if (rel) sub.append(h('span', { class: 'today-tag', text: rel }));
-      if (resetNote) { clearTimeout(noteTimer); noteDirty = false; setNoteValue(noteText(k)); }
+      if (resetNote) { clearTimeout(noteTimer); noteDirty = false; setNoteValue(noteText(k)); S.selPhotos.clear(); }
       else if (!noteDirty && $('#noteInput').value !== noteText(k)) setNoteValue(noteText(k));
       $('#todayBtn').hidden = k === todayKey();
       $('#delEntry').disabled = !(S.diary[k] || S.notes[k]);
@@ -1392,22 +1425,91 @@
       if (whenFree(renderPhotos)) return;
       const k = S.selectedDate, items = S.diary[k] || [], grid = $('#dayGrid');
       $('#photoCount').textContent = items.length ? `(${items.length})` : '';
+      const keys = new Set(items.map(i => i.key));
+      for (const x of [...S.selPhotos]) if (!keys.has(x)) S.selPhotos.delete(x);
       grid.replaceChildren();
       if (!items.length) {
         grid.append(h('div', { class: 'photo-drop' }, icon('images', 'regular'), h('span', { text: 'Is din ki koi photo nahi. Camera ya Gallery button se jodein.' })));
+        updateSelUI();
         return;
       }
       for (const it of items) {
-        grid.append(h('div', {
-          class: 'thumb', tabindex: '0', role: 'button', 'aria-label': `${fmtDate(k)} ki photo kholein`,
-          onclick: () => openDiaryViewer(k, it.key),
-          onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); openDiaryViewer(k, it.key); } }
+        const el = h('div', {
+          class: 'thumb', tabindex: '0', role: 'button', dataset: { key: it.key },
+          'aria-label': `${fmtDate(k)} ki photo. Kholne ke liye tap, chunne ke liye der tak dabayein`,
+          onclick: () => { if (S.selPhotos.size) togglePhoto(it.key); else openDiaryViewer(k, it.key); },
+          onkeydown: e => {
+            if (e.key === 'Enter') { e.preventDefault(); if (S.selPhotos.size) togglePhoto(it.key); else openDiaryViewer(k, it.key); }
+            else if (e.key === ' ') { e.preventDefault(); togglePhoto(it.key); }
+          }
         },
-          h('img', { src: it.url, alt: '', loading: 'lazy', decoding: 'async', class: it.rot ? `rot-${it.rot}` : null }),
-          h('button', { class: 'corner-btn', type: 'button', 'aria-label': 'Photo delete karein', onclick: e => { e.stopPropagation(); deleteDiaryItem(k, it); } }, icon('trash-can'))
-        ));
+          h('img', { src: it.url, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false', class: it.rot ? `rot-${it.rot}` : null }),
+          h('button', { class: 'pick', type: 'button', tabindex: '-1', 'aria-label': 'Photo chunein', onclick: e => { e.stopPropagation(); togglePhoto(it.key); } }, icon('check'))
+        );
+        bindLongPress(el, () => { if (!S.selPhotos.has(it.key)) togglePhoto(it.key); });
+        grid.append(el);
+      }
+      updateSelUI();
+    }
+
+    // ---------- Photo selection (long press) ----------
+    function bindLongPress(el, onLong) {
+      let t = null, x = 0, y = 0, fired = false;
+      const cancel = () => { clearTimeout(t); t = null; };
+      el.addEventListener('pointerdown', e => {
+        if (e.button > 0) return;
+        fired = false; x = e.clientX; y = e.clientY; cancel();
+        t = setTimeout(() => { fired = true; t = null; onLong(); if (navigator.vibrate) navigator.vibrate(25); }, 450);
+      });
+      el.addEventListener('pointermove', e => { if (t && Math.hypot(e.clientX - x, e.clientY - y) > 10) cancel(); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, cancel));
+      // Long press ke baad wala click photo ko dobara un-select na kare
+      el.addEventListener('click', e => { if (fired) { fired = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+      el.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    function togglePhoto(key) {
+      if (S.selPhotos.has(key)) S.selPhotos.delete(key); else S.selPhotos.add(key);
+      updateSelUI();
+    }
+    function clearPhotoSel() { if (!S.selPhotos.size) return; S.selPhotos.clear(); updateSelUI(); }
+    function updateSelUI() {
+      const n = S.selPhotos.size, total = (S.diary[S.selectedDate] || []).length;
+      $('#dayGrid').classList.toggle('selecting', n > 0);
+      $$('#dayGrid .thumb').forEach(t => {
+        const on = S.selPhotos.has(t.dataset.key);
+        t.classList.toggle('picked', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('#selBar').classList.toggle('show', n > 0);
+      if (n) {
+        $('#selText').textContent = `${plural(n, 'photo', 'photos')} chuni gayi`;
+        $('#selAll').textContent = n === total ? 'Koi nahi' : 'Sab chunein';
       }
     }
+    async function deleteSelectedPhotos() {
+      const k = S.selectedDate, items = (S.diary[k] || []).filter(i => S.selPhotos.has(i.key));
+      if (!items.length || !S.user) return;
+      const ok = await openDialog({
+        title: items.length === 1 ? 'Ye photo delete karein?' : `${items.length} photos delete karein?`,
+        message: `${fmtDate(k)} ki ${items.length === 1 ? 'ye photo' : 'ye photos'} cloud se hamesha ke liye hat jayengi.`,
+        okText: 'Delete karein', danger: true
+      });
+      if (!ok || !S.user) return;
+      const upd = {}; items.forEach(i => { upd[`documents/${S.user.uid}/${k}/${i.key}`] = null; });
+      try {
+        await db.ref().update(upd);
+        S.selPhotos.clear(); updateSelUI();
+        Promise.allSettled(items.map(i => delStorage(i.url)));
+        toast(items.length === 1 ? 'Photo delete ho gayi' : `${items.length} photos delete ho gayi`, 'success');
+      } catch (e) { toast('Delete nahi hua: ' + e.message, 'error'); }
+    }
+    $('#selDelete').addEventListener('click', deleteSelectedPhotos);
+    $('#selClear').addEventListener('click', clearPhotoSel);
+    $('#selAll').addEventListener('click', () => {
+      const items = S.diary[S.selectedDate] || [];
+      if (S.selPhotos.size === items.length) S.selPhotos.clear(); else items.forEach(i => S.selPhotos.add(i.key));
+      updateSelUI();
+    });
     function renderSideStat() {
       const now = new Date(), pre = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
       let photos = 0;
@@ -1668,6 +1770,8 @@
       else if (k === 'c' || k === 'C') { e.preventDefault(); openCal(); }
       else if (k === 't' || k === 'T') openEntry(todayKey());
       else if (k === '/') { e.preventDefault(); $('#search').focus(); }
+      else if (k === 'Escape' && S.selPhotos.size) clearPhotoSel();
+      else if (k === 'Delete' && S.selPhotos.size) deleteSelectedPhotos();
       else if (k === 'Escape' && $('#app').classList.contains('show-detail')) setMobileDetail(false);
     });
 
