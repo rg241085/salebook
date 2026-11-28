@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Dryfu — Diary &amp; Party Hisab</title>
-  <meta name="description" content="Dryfu ki daily diary photos aur party-wise hisab files, ek jagah, PIN lock ke saath.">
+  <title>Dryfu — Daily Diary</title>
+  <meta name="description" content="Dryfu ki roz ki diary photos, date ke hisab se, PIN lock ke saath.">
   <meta name="theme-color" content="#5a1616">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -218,16 +218,6 @@
       background: repeating-linear-gradient(to bottom, var(--gold) 0 10px, transparent 10px 18px); opacity: .45;
     }
     .sidebar .brand { padding: 0 8px 26px; }
-    .nav-btn {
-      display: flex; align-items: center; gap: 12px; width: calc(100% - 14px);
-      padding: 12px 14px; border-radius: 12px; color: #d8c2bc; font-weight: 600; text-align: left;
-      transition: background .15s, color .15s;
-    }
-    .nav-btn i { width: 20px; text-align: center; }
-    .nav-btn:hover { background: rgba(255, 255, 255, .06); color: #fff; }
-    .nav-btn.active { background: rgba(255, 255, 255, .11); color: #fff; }
-    .nav-btn.active i { color: var(--gold); }
-    .nav-btn .nav-hint { margin-left: auto; font-size: .76rem; font-weight: 500; opacity: .6; }
     .side-foot { margin-top: auto; width: calc(100% - 14px); display: grid; gap: 4px; }
     .user-chip { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, .18); margin-bottom: 6px; }
     .user-chip .av { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--bahi-deep); display: grid; place-items: center; font-weight: 700; flex: none; }
@@ -247,7 +237,6 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    .bottomnav { display: none; }
     .mobile-only { display: none; }
 
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); }
@@ -314,17 +303,16 @@
     .rot-90 { transform: rotate(90deg); }
     .rot-180 { transform: rotate(180deg); }
     .rot-270 { transform: rotate(270deg); }
-    .thumb img.rot-90, .thumb img.rot-270, .file-media img.rot-90, .file-media img.rot-270 { transform: rotate(var(--r)) scale(1.34); }
-    .thumb img.rot-90, .file-media img.rot-90 { --r: 90deg; }
-    .thumb img.rot-270, .file-media img.rot-270 { --r: 270deg; }
+    .thumb img.rot-90, .thumb img.rot-270 { transform: rotate(var(--r)) scale(1.34); }
+    .thumb img.rot-90 { --r: 90deg; }
+    .thumb img.rot-270 { --r: 270deg; }
 
     .corner-btn {
       position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 9px;
       background: rgba(255, 255, 255, .94); color: var(--danger); display: grid; place-items: center;
       box-shadow: 0 2px 8px rgba(0, 0, 0, .18); opacity: 0; transition: opacity .15s; font-size: .85rem;
     }
-    .thumb:hover .corner-btn, .thumb:focus-within .corner-btn,
-    .file:hover .corner-btn, .file:focus-within .corner-btn { opacity: 1; }
+    .thumb:hover .corner-btn, .thumb:focus-within .corner-btn { opacity: 1; }
 
     .drop-hint { margin-top: 18px; font-size: .84rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
     .content.dragging::before {
@@ -339,99 +327,6 @@
     .empty p { max-width: 40ch; margin: 0 auto; font-size: .9rem; }
 
     /* =========================================================
-       PARTY HISAB
-       ========================================================= */
-    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-    .search { position: relative; flex: 1; min-width: 200px; max-width: 380px; }
-    .search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .88rem; }
-    .search .input { padding-left: 40px; height: 42px; }
-    .toolbar .count { color: var(--muted); font-size: .88rem; }
-    .toolbar .spacer { flex: 1; }
-
-    .folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-    /* Har party ek chhoti bahi — rangeen spine + sunehri silai */
-    .folder {
-      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
-      padding: 16px 16px 14px 26px; cursor: pointer; outline: none; overflow: hidden;
-      transition: border-color .15s, box-shadow .15s, transform .15s;
-    }
-    .folder::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: hsl(var(--hue) 52% 34%); }
-    .folder::after {
-      content: ""; position: absolute; left: 14px; top: 10px; bottom: 10px; width: 1.5px;
-      background: repeating-linear-gradient(to bottom, var(--gold) 0 5px, transparent 5px 9px); opacity: .8;
-    }
-    .folder:hover { border-color: #c9ced5; box-shadow: var(--shadow-panel); }
-    .folder:focus-visible { box-shadow: 0 0 0 3px var(--gold); border-color: transparent; }
-    .folder.selected { background: var(--bahi-soft); border-color: var(--bahi); }
-    .folder-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; flex: none;
-      background: hsl(var(--hue) 50% 93%); color: hsl(var(--hue) 52% 30%);
-      font-family: var(--f-display); font-weight: 750; font-size: .98rem;
-    }
-    .folder-name { font-weight: 700; font-size: 1rem; line-height: 1.3; word-break: break-word; }
-    .folder-meta { color: var(--muted); font-size: .84rem; margin-top: 2px; display: flex; gap: 6px; align-items: center; }
-    .folder-actions { display: flex; gap: 4px; margin-left: auto; opacity: 0; transition: opacity .15s; }
-    .folder:hover .folder-actions, .folder:focus-within .folder-actions, .folder.selected .folder-actions { opacity: 1; }
-    .mini { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--ink-2); font-size: .82rem; }
-    .mini:hover { background: var(--line-2); }
-    .mini.danger:hover { background: #fdecea; color: var(--danger); }
-
-    /* custom checkbox */
-    .chk { position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; cursor: pointer; }
-    .chk input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
-    .chk span { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #b9c0c8; background: #fff; display: grid; place-items: center; transition: background .12s, border-color .12s; pointer-events: none; }
-    .chk input:checked + span { background: var(--bahi); border-color: var(--bahi); }
-    .chk input:checked + span::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
-    .chk input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
-
-    .folder-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-    .folder-head .titles { min-width: 0; }
-    .folder-head h3 { font-family: var(--f-display); font-weight: 650; font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.15; word-break: break-word; }
-    .folder-head .sub { color: var(--muted); font-size: .88rem; }
-    .folder-head .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .files { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
-    .file {
-      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
-      overflow: hidden; cursor: pointer; outline: none; transition: border-color .15s, box-shadow .15s;
-    }
-    .file:hover { box-shadow: var(--shadow-panel); }
-    .file:focus-visible { box-shadow: 0 0 0 3px var(--gold); border-color: transparent; }
-    .file.selected { border-color: var(--bahi); box-shadow: 0 0 0 2px var(--bahi); }
-    .file-media { aspect-ratio: 4 / 3; background: var(--line-2); overflow: hidden; display: grid; place-items: center; }
-    .file-media img { width: 100%; height: 100%; object-fit: cover; }
-    .pdf-tile { display: grid; place-items: center; gap: 6px; color: var(--bahi); }
-    .pdf-tile i { font-size: 2.4rem; }
-    .pdf-tile span { font-size: .75rem; font-weight: 700; color: var(--ink-2); }
-    .file-cap { padding: 9px 12px 11px; font-size: .84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .file .chk { position: absolute; top: 8px; left: 8px; }
-    .file .chk span { box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
-
-    .shortcuts { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .8rem; color: var(--muted); }
-    .shortcuts kbd { font-family: var(--f-body); font-weight: 700; font-size: .74rem; padding: 2px 7px; border-radius: 6px; background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; color: var(--ink-2); margin-right: 4px; }
-
-    /* Selection bar */
-    .selbar {
-      position: fixed; left: 50%; bottom: 24px; z-index: 900;
-      transform: translate(-50%, calc(100% + 60px)); visibility: hidden;
-      transition: transform .22s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .22s;
-      display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 18px;
-      background: var(--ink); color: #fff; border-radius: 16px; box-shadow: var(--shadow-pop);
-    }
-    .selbar.show { transform: translate(-50%, 0); visibility: visible; transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
-    .selbar .txt { font-weight: 600; margin-right: 10px; white-space: nowrap; }
-    .selbar .btn { min-height: 38px; padding: 0 13px; }
-    .selbar .btn-ghost { background: rgba(255, 255, 255, .1); border: 0; color: #fff; }
-    .selbar .btn-ghost:hover { background: rgba(255, 255, 255, .18); }
-
-    .fab {
-      position: fixed; right: 18px; bottom: calc(84px + var(--safe-b)); z-index: 800;
-      width: 58px; height: 58px; border-radius: 18px; background: var(--gold); color: #3a2604;
-      font-size: 1.35rem; display: none; place-items: center; box-shadow: 0 10px 24px -8px rgba(122, 80, 0, .6);
-    }
-
-    /* =========================================================
        VIEWER
        ========================================================= */
     .viewer { position: fixed; inset: 0; z-index: 12000; background: rgba(16, 12, 12, .96); display: flex; flex-direction: column; color: #fff; }
@@ -443,14 +338,9 @@
     .v-btn { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .08); text-decoration: none; }
     .v-btn:hover { background: rgba(255, 255, 255, .16); }
     .v-btn.danger:hover { background: var(--danger); }
-    .v-select { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 42px; border-radius: 11px; background: rgba(255, 255, 255, .08); font-weight: 600; font-size: .9rem; cursor: pointer; }
-    .v-select .chk span { border-color: rgba(255, 255, 255, .6); background: transparent; }
     .v-stage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; padding: 8px 64px calc(20px + var(--safe-b)); container-type: size; }
     .v-img { max-width: 100cqw; max-height: 100cqh; object-fit: contain; border-radius: 6px; transition: transform .25s; user-select: none; }
     .v-img.rot-90, .v-img.rot-270 { max-width: 100cqh; max-height: 100cqw; }
-    .v-stage iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; background: #fff; }
-    .pdf-card { text-align: center; display: grid; gap: 14px; justify-items: center; }
-    .pdf-card i.big { font-size: 4rem; color: #f0b9b0; }
     .v-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; display: grid; place-items: center; z-index: 2; }
     .v-nav:hover { background: rgba(255, 255, 255, .2); }
     .v-nav:disabled { opacity: .2; cursor: default; }
@@ -519,7 +409,7 @@
       .topbar .brand-name { font-size: 1.2rem; }
       .topbar .icon-btn:hover { background: rgba(255, 255, 255, .1); }
       .mobile-only { display: inline-grid; }
-      .content { padding: 16px 14px calc(150px + var(--safe-b)); }
+      .content { padding: 16px 14px calc(40px + var(--safe-b)); }
       .content.dragging::before { inset: 8px; }
       .diary-layout { grid-template-columns: 1fr; gap: 14px; }
       .cal { position: static; padding: 14px; }
@@ -529,51 +419,20 @@
       .day-actions { margin-left: 0; width: 100%; }
       .day-actions .btn { flex: 1; }
       .thumbs { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-      .folders { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
-      .files { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-      .search { max-width: none; }
-      .toolbar .spacer { display: none; }
-      .toolbar .hide-sm, .shortcuts, .drop-hint { display: none; }
-      .folder-head .acts .btn span { display: none; }
-      .bottomnav {
-        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 850;
-        background: #fff; border-top: 1px solid var(--line); padding: 6px 10px calc(6px + var(--safe-b));
-      }
-      .bottomnav button { flex: 1; display: grid; justify-items: center; gap: 3px; padding: 7px 0; border-radius: 12px; color: var(--muted); font-size: .76rem; font-weight: 600; }
-      .bottomnav button i { font-size: 1.15rem; }
-      .bottomnav button.active { color: var(--bahi); background: var(--bahi-soft); }
-      .fab.show { display: grid; }
-      .selbar { bottom: calc(80px + var(--safe-b)); width: calc(100% - 20px); }
-      .selbar .txt { margin-right: auto; }
-      .selbar .btn span { display: none; }
-      .upload-card { left: 12px; right: 12px; width: auto; bottom: calc(84px + var(--safe-b)); }
-      .install { right: 12px; bottom: calc(84px + var(--safe-b)); }
+      .drop-hint { display: none; }
+      .upload-card { left: 12px; right: 12px; width: auto; bottom: calc(16px + var(--safe-b)); }
+      .install { right: 12px; bottom: calc(16px + var(--safe-b)); }
       .v-stage { padding: 4px 4px calc(14px + var(--safe-b)); }
       .v-nav { display: none; }
-      .v-select span.lbl { display: none; }
       .v-btn { width: 40px; height: 40px; }
     }
     @media (hover: none) {
-      .corner-btn, .folder-actions { opacity: 1; }
+      .corner-btn { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
 
-    /* =========================================================
-       PRINT
-       ========================================================= */
-    #printArea { display: none; }
-    @media print {
-      @page { size: A4; margin: 10mm; }
-      body { background: #fff; }
-      body > *:not(#printArea) { display: none !important; }
-      #printArea { display: block !important; }
-      .print-page { height: 270mm; display: flex; align-items: center; justify-content: center; overflow: hidden; page-break-after: always; break-after: page; }
-      .print-page:last-child { page-break-after: auto; break-after: auto; }
-      .print-page img { max-width: 190mm; max-height: 270mm; object-fit: contain; }
-      .print-page img.rot-90, .print-page img.rot-270 { max-width: 270mm; max-height: 190mm; }
-    }
   </style>
 </head>
 
@@ -598,14 +457,14 @@
           <div class="brand-mark"><svg><use href="#almond" /></svg></div>
           <div>
             <div class="brand-name">Dryfu</div>
-            <div class="brand-sub">Diary aur party hisab</div>
+            <div class="brand-sub">Roz ki diary, cloud par</div>
           </div>
         </div>
-        <h1>Har bill, har party, ek jagah.</h1>
-        <p>Roz ki diary photos date ke hisab se, aur har party ki files uske apne folder mein.</p>
+        <h1>Har din ke bill, ek jagah.</h1>
+        <p>Roz ki photos date ke hisab se save hoti hain, aur calendar se kisi bhi din ki photo turant mil jaati hai.</p>
         <ul class="hero-list">
           <li><i class="fa-solid fa-calendar-day"></i><span>Calendar par dikhta hai kis din kitni photos hain</span></li>
-          <li><i class="fa-solid fa-book"></i><span>Party-wise folder, ek click mein print</span></li>
+          <li><i class="fa-solid fa-paste"></i><span>Camera, gallery ya Ctrl+V se seedha save</span></li>
           <li><i class="fa-solid fa-shield-halved"></i><span>PIN lock aur auto logout</span></li>
         </ul>
       </div>
@@ -661,11 +520,9 @@
         <div class="brand-mark"><svg><use href="#almond" /></svg></div>
         <div>
           <div class="brand-name">Dryfu</div>
-          <div class="brand-sub">Diary aur party hisab</div>
+          <div class="brand-sub">Roz ki diary, cloud par</div>
         </div>
       </div>
-      <button class="nav-btn active" data-tab="diary"><i class="fa-solid fa-book-open"></i>Daily diary</button>
-      <button class="nav-btn" data-tab="hisab"><i class="fa-solid fa-book"></i>Party hisab<span class="nav-hint" id="navFolderCount"></span></button>
       <div class="side-foot">
         <div class="user-chip"><div class="av" id="userAv">D</div><div class="em" id="userEmail"></div></div>
         <button class="side-act" data-action="lock"><i class="fa-solid fa-lock"></i>Abhi lock karein</button>
@@ -722,65 +579,15 @@
                 </div>
               </div>
               <div class="thumbs" id="dayGrid"></div>
-              <p class="drop-hint"><i class="fa-regular fa-keyboard"></i>Photo yahan drag karein ya Ctrl+V se paste karein.</p>
+              <p class="drop-hint"><i class="fa-regular fa-keyboard"></i>Photo yahan drag karein ya Ctrl+V se paste karein. ← → se pichhla ya agla din, T se aaj.</p>
             </div>
           </div>
         </section>
 
-        <!-- ===== HISAB ===== -->
-        <section id="hisabView" class="view" aria-label="Party hisab">
-          <div id="foldersPane">
-            <div class="toolbar">
-              <div class="search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" id="folderSearch" class="input" placeholder="Party dhoondhein" autocomplete="off" aria-label="Party dhoondhein">
-              </div>
-              <span class="count hide-sm" id="folderCount"></span>
-              <span class="spacer"></span>
-              <button class="btn btn-gold hide-sm" id="btnNewFolder"><i class="fa-solid fa-plus"></i>Nayi party</button>
-            </div>
-            <div class="folders" id="folderGrid"></div>
-            <div class="shortcuts">
-              <span><kbd>↑↓←→</kbd>Chalein</span><span><kbd>Enter</kbd>Kholein</span><span><kbd>Space</kbd>Select</span>
-              <span><kbd>F2</kbd>Rename</span><span><kbd>Del</kbd>Delete</span><span><kbd>N</kbd>Nayi party</span><span><kbd>/</kbd>Search</span>
-            </div>
-          </div>
-
-          <div id="folderPane" hidden>
-            <div class="folder-head">
-              <button class="icon-btn btn-ghost" id="btnBack" aria-label="Wapas folders par"><i class="fa-solid fa-arrow-left"></i></button>
-              <div class="titles">
-                <h3 id="folderTitle"></h3>
-                <div class="sub" id="folderSub"></div>
-              </div>
-              <div class="acts">
-                <button class="btn btn-ghost" id="btnRenameCur" title="Rename (F2)"><i class="fa-solid fa-pen"></i><span>Rename</span></button>
-                <button class="btn btn-ghost" id="btnSelectAll"><i class="fa-solid fa-check-double"></i><span>Sab select</span></button>
-                <button class="btn btn-primary" id="btnUpload"><i class="fa-solid fa-cloud-arrow-up"></i><span>File add karein</span></button>
-              </div>
-            </div>
-            <div class="files" id="fileGrid"></div>
-            <div class="shortcuts">
-              <span><kbd>Enter</kbd>Kholein</span><span><kbd>Space</kbd>Select</span><span><kbd>Ctrl+A</kbd>Sab select</span>
-              <span><kbd>P</kbd>Print</span><span><kbd>Del</kbd>Delete</span><span><kbd>Ctrl+V</kbd>Screenshot paste</span><span><kbd>Esc</kbd>Wapas</span>
-            </div>
-          </div>
-        </section>
       </main>
 
-      <nav class="bottomnav" aria-label="Sections">
-        <button data-tab="diary" class="active"><i class="fa-solid fa-book-open"></i>Diary</button>
-        <button data-tab="hisab"><i class="fa-solid fa-book"></i>Party hisab</button>
-      </nav>
     </div>
 
-    <div class="selbar" id="selBar" role="region" aria-label="Selection">
-      <span class="txt" id="selText"></span>
-      <button class="btn btn-gold" id="selPrint"><i class="fa-solid fa-print"></i><span>Print</span></button>
-      <button class="btn btn-danger" id="selDelete"><i class="fa-solid fa-trash-can"></i><span>Delete</span></button>
-      <button class="btn btn-ghost" id="selClear" aria-label="Selection hatayein"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <button class="fab" id="fab" aria-label="Nayi party"><i class="fa-solid fa-plus"></i></button>
   </div>
 
   <div id="menu" class="menu" role="menu" hidden>
@@ -798,10 +605,8 @@
         <div class="v-sub" id="vSub"></div>
       </div>
       <div class="v-actions">
-        <label class="v-select" id="vSelectWrap"><span class="chk"><input type="checkbox" id="vSelect"><span></span></span><span class="lbl">Select</span></label>
         <button class="v-btn" id="vRotate" aria-label="Ghumayein (R)" title="Ghumayein (R)"><i class="fa-solid fa-rotate-right"></i></button>
         <a class="v-btn" id="vOpen" target="_blank" rel="noopener" aria-label="Naye tab mein kholein" title="Naye tab mein kholein"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-        <button class="v-btn" id="vPrint" aria-label="Print (P)" title="Print (P)"><i class="fa-solid fa-print"></i></button>
         <button class="v-btn danger" id="vDelete" aria-label="Delete" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
       </div>
     </div>
@@ -841,11 +646,9 @@
     </div>
   </div>
 
-  <div id="printArea"></div>
 
   <input type="file" id="diaryCamera" accept="image/*" capture="environment" hidden>
   <input type="file" id="diaryGallery" accept="image/*" multiple hidden>
-  <input type="file" id="hisabInput" accept=".pdf,application/pdf,image/*" multiple hidden>
 
   <script>
     'use strict';
@@ -870,9 +673,7 @@
       LOCK_MS: 60 * 1000,        // 1 min idle -> PIN lock
       LOGOUT_MS: 3 * 60 * 1000,  // 3 min idle -> logout
       MAX_PIN_TRIES: 5,
-      PDF_MAX_MB: 10,
-      DIARY_IMG: [1600, 0.78],   // max px, jpeg quality
-      HISAB_IMG: [1800, 0.82]    // bills ke liye thodi zyada quality
+      DIARY_IMG: [1800, 0.82]    // max px, jpeg quality (bill padhne layak)
     };
 
     // =========================================================
@@ -907,19 +708,8 @@
     const fmtDate = (k) => parseKey(k).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
     const rand = () => Math.random().toString(36).slice(2, 8);
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-    const isTouch = () => window.matchMedia('(hover: none)').matches;
     const byTsKey = (a, b) => (a.ts - b.ts) || a.key.localeCompare(b.key, undefined, { numeric: true });
     const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-    function hue(s) { let x = 0; for (const ch of s) x = (x * 31 + ch.codePointAt(0)) >>> 0; return x % 360; }
-    function initials(s) {
-      const w = s.trim().split(/\s+/).filter(x => /[\p{L}\p{N}]/u.test(x[0]));
-      const a = Array.from(w[0] || '?')[0] || '?';
-      const b = w[1] ? Array.from(w[1])[0] : (Array.from(w[0] || '')[1] || '');
-      return (a + b).toUpperCase();
-    }
-    /** Firebase key mein . # $ [ ] / allowed nahi */
-    const cleanName = (s) => (s || '').trim().replace(/[.#$\[\]\/]/g, '_').replace(/\s+/g, ' ').slice(0, 60).trim();
-    const safeFile = (s) => (s || 'file').replace(/[^\w.\-]+/g, '_').slice(-80);
     const ls = {
       get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
       set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } },
@@ -932,11 +722,8 @@
     const S = {
       user: null, pinHash: null, locked: false, changingPin: false, dialogOpen: false,
       lastActive: Date.now(), lockT: null, logoutT: null, busy: 0,
-      tab: 'diary', nav: 0, selectedDate: todayKey(),
+      nav: 0, selectedDate: todayKey(),
       diary: {},            // date -> [{key,url,rot,ts}]
-      folders: {},          // name -> {created, files:[{key,name,kind,url,rot,ts}]}
-      foldersRaw: {},
-      currentFolder: null, selFolders: new Set(), selFiles: new Set(),
       listeners: []
     };
     let freshLogin = false;
@@ -1207,7 +994,7 @@
 
       $('#loginScreen').hidden = true; $('#app').hidden = false; $('#splash').hidden = true;
       $('#loginPass').value = '';
-      switchTab(S.tab);
+      updateHeader();
       renderCalendar(); renderDay();
       attachListeners(user.uid);
       migrateDiary(user.uid);
@@ -1225,13 +1012,9 @@
       if (msg) toast(msg, 'info', 5000);
     }
     function resetState() {
-      S.diary = {}; S.folders = {}; S.foldersRaw = {};
-      S.currentFolder = null; S.selFolders.clear(); S.selFiles.clear();
+      S.diary = {};
       S.pinHash = null; S.locked = false; S.changingPin = false;
-      $('#dayGrid').replaceChildren(); $('#folderGrid').replaceChildren(); $('#fileGrid').replaceChildren();
-      $('#folderPane').hidden = true; $('#foldersPane').hidden = false; $('#folderSearch').value = '';
-      $('#printArea').replaceChildren();
-      updateSelBar();
+      $('#dayGrid').replaceChildren();
     }
 
     // =========================================================
@@ -1251,50 +1034,21 @@
       }
       return out;
     }
-    function normFolders(val) {
-      const out = {};
-      for (const [name, f] of Object.entries(val || {})) {
-        if (!f || typeof f !== 'object') continue;
-        const files = [];
-        for (const [key, v] of Object.entries(f.files || {})) {
-          if (!v || !(v.url || v.content)) continue;
-          const isPdf = v.kind === 'pdf' || (!v.kind && String(v.type || '').includes('PDF'));
-          files.push({ key, name: v.name || (isPdf ? 'Document.pdf' : 'Photo'), kind: isPdf ? 'pdf' : 'image', url: v.url || v.content, rot: v.rot || 0, ts: v.ts || 0 });
-        }
-        out[name] = { created: f._created || 0, files: files.sort(byTsKey) };
-      }
-      return out;
-    }
-
     let offlineT = null;
     function attachListeners(uid) {
       const dRef = db.ref(`documents/${uid}`);
-      const fRef = db.ref(`hisab_folders/${uid}`);
       const cRef = db.ref('.info/connected');
       dRef.on('value', snap => {
         S.diary = normDiary(snap.val());
         renderCalendar(); renderDay();
-        if (V.open && V.mode === 'diary') refreshViewer();
+        if (V.open) refreshViewer();
       }, err => toast('Diary load nahi hui: ' + err.message, 'error', 6000));
-      fRef.on('value', snap => {
-        S.foldersRaw = snap.val() || {};
-        S.folders = normFolders(S.foldersRaw);
-        for (const n of [...S.selFolders]) if (!S.folders[n]) S.selFolders.delete(n);
-        if (S.currentFolder && !S.folders[S.currentFolder]) { closeFolder(); toast('Ye folder ab maujood nahi hai.', 'info'); }
-        if (S.currentFolder) {
-          const keys = new Set(S.folders[S.currentFolder].files.map(f => f.key));
-          for (const k of [...S.selFiles]) if (!keys.has(k)) S.selFiles.delete(k);
-        }
-        renderFolders();
-        if (S.currentFolder) renderFiles();
-        if (V.open && V.mode === 'hisab') refreshViewer();
-      }, err => toast('Party hisab load nahi hua: ' + err.message, 'error', 6000));
       cRef.on('value', snap => {
         clearTimeout(offlineT);
         if (snap.val()) $('#netPill').hidden = true;
         else offlineT = setTimeout(() => { $('#netPill').hidden = false; }, 2500);
       });
-      S.listeners = [dRef, fRef, cRef];
+      S.listeners = [dRef, cRef];
     }
     function detachAll() { S.listeners.forEach(r => r.off()); S.listeners = []; clearTimeout(offlineT); }
 
@@ -1324,29 +1078,12 @@
     }
 
     // =========================================================
-    // 9. NAVIGATION
+    // 9. HEADER + MENU
     // =========================================================
-    function switchTab(t) {
-      S.tab = t;
-      $$('[data-tab]').forEach(b => { b.classList.toggle('active', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false'); });
-      $('#diaryView').classList.toggle('active', t === 'diary');
-      $('#hisabView').classList.toggle('active', t === 'hisab');
-      updateHeader(); updateSelBar(); updateFab();
-      $('#content').scrollTop = 0;
-    }
     function updateHeader() {
-      if (S.tab === 'diary') {
-        $('#pageTitle').textContent = 'Daily diary';
-        $('#pageSub').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      } else {
-        $('#pageTitle').textContent = 'Party hisab';
-        const n = Object.keys(S.folders).length;
-        $('#pageSub').textContent = n ? `${plural(n, 'party', 'parties')} ke folders` : 'Har party ke bills uske apne folder mein';
-      }
+      $('#pageSub').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
     document.addEventListener('click', e => {
-      const tabBtn = e.target.closest('[data-tab]');
-      if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
       const act = e.target.closest('[data-action]');
       if (act) {
         closeMenu();
@@ -1362,19 +1099,11 @@
     function closeMenu() { $('#menu').hidden = true; }
     async function confirmLogout() {
       if (S.busy) {
-        const ok = await openDialog({ title: 'Upload abhi chal raha hai', message: 'Logout karne se baaki files save nahi hongi.', okText: 'Fir bhi logout karein', danger: true, iconName: 'right-from-bracket' });
+        const ok = await openDialog({ title: 'Upload abhi chal raha hai', message: 'Logout karne se baaki photos save nahi hongi.', okText: 'Fir bhi logout karein', danger: true, iconName: 'right-from-bracket' });
         if (!ok) return;
       }
       logout();
     }
-    function updateFab() {
-      const f = $('#fab');
-      const show = S.tab === 'hisab';
-      f.classList.toggle('show', show);
-      f.replaceChildren(icon(S.currentFolder ? 'cloud-arrow-up' : 'plus'));
-      f.setAttribute('aria-label', S.currentFolder ? 'File add karein' : 'Nayi party');
-    }
-    $('#fab').addEventListener('click', () => { if (S.currentFolder) $('#hisabInput').click(); else createFolder(); });
 
     // =========================================================
     // 10. DIARY
@@ -1479,308 +1208,24 @@
     }
 
     // =========================================================
-    // 11. PARTY HISAB — folders
+    // 11. VIEWER (full-screen photo)
     // =========================================================
-    function renderFolders() {
-      const grid = $('#folderGrid');
-      const focusName = document.activeElement && document.activeElement.closest('.folder') ? document.activeElement.closest('.folder').dataset.name : null;
-      const q = $('#folderSearch').value.trim().toLowerCase();
-      const names = Object.keys(S.folders).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-      const shown = names.filter(n => n.toLowerCase().includes(q));
-      $('#folderCount').textContent = names.length ? plural(names.length, 'party', 'parties') : '';
-      $('#navFolderCount').textContent = names.length || '';
-      grid.replaceChildren();
-      if (!names.length) {
-        grid.append(emptyState('book', 'Abhi koi party folder nahi hai', 'Pehli party ka folder banayein, fir uske bills aur PDF usme rakhein.',
-          h('button', { class: 'btn btn-gold', style: 'margin-top:16px', onclick: createFolder }, icon('plus'), 'Nayi party')));
-      } else if (!shown.length) {
-        grid.append(emptyState('magnifying-glass', 'Koi party nahi mili', `"${q}" naam se koi folder nahi hai. Spelling check karein.`));
-      } else {
-        for (const name of shown) {
-          const f = S.folders[name], sel = S.selFolders.has(name);
-          grid.append(h('div', {
-            class: 'folder' + (sel ? ' selected' : ''), tabindex: '0', role: 'button',
-            'aria-label': `${name}, ${plural(f.files.length, 'file', 'files')}`, 'aria-pressed': sel ? 'true' : 'false',
-            dataset: { name }, style: `--hue:${hue(name)}`,
-            onclick: () => { if (S.selFolders.size) toggleFolderSel(name); else openFolder(name); }
-          },
-            h('div', { class: 'folder-top' },
-              h('span', { class: 'avatar', text: initials(name) }),
-              h('div', { class: 'folder-actions' },
-                h('button', { class: 'mini', type: 'button', title: 'Rename (F2)', 'aria-label': 'Rename', onclick: e => { e.stopPropagation(); renameFolder(name); } }, icon('pen')),
-                h('button', { class: 'mini danger', type: 'button', title: 'Delete', 'aria-label': 'Delete', onclick: e => { e.stopPropagation(); deleteFolders([name]); } }, icon('trash-can')),
-                h('label', { class: 'chk', title: 'Select (Space)', onclick: e => e.stopPropagation() },
-                  h('input', { type: 'checkbox', checked: sel, 'aria-label': `${name} select karein`, onchange: () => toggleFolderSel(name) }), h('span'))
-              )
-            ),
-            h('div', { class: 'folder-name', text: name }),
-            h('div', { class: 'folder-meta' }, icon('file-lines', 'regular'), f.files.length ? plural(f.files.length, 'file', 'files') : 'Khaali')
-          ));
-        }
-      }
-      if (focusName) { const c = $$('.folder', grid).find(x => x.dataset.name === focusName); if (c) c.focus({ preventScroll: true }); }
-      updateHeader(); updateSelBar();
-    }
-    $('#folderSearch').addEventListener('input', renderFolders);
-    $('#btnNewFolder').addEventListener('click', createFolder);
-
-    function toggleFolderSel(name) {
-      if (S.selFolders.has(name)) S.selFolders.delete(name); else S.selFolders.add(name);
-      renderFolders();
-    }
-    const nameTaken = (name, except) => Object.keys(S.folders).some(n => n !== except && n.toLowerCase() === name.toLowerCase());
-
-    async function createFolder() {
-      if (!S.user) return;
-      const v = await openDialog({ title: 'Nayi party', message: 'Party ya dukaan ka naam likhein.', input: true, placeholder: 'Jaise: Sharma Traders', okText: 'Folder banayein', iconName: 'folder-plus' });
-      if (v == null) return;
-      const name = cleanName(v);
-      if (!name) { toast('Naam khaali nahi ho sakta.', 'error'); return; }
-      if (nameTaken(name)) { toast(`"${name}" naam ka folder pehle se hai.`, 'error'); return; }
-      try { await db.ref(`hisab_folders/${S.user.uid}/${name}`).set({ _created: Date.now() }); toast(`"${name}" folder ban gaya`, 'success'); }
-      catch (e) { toast('Folder nahi bana: ' + e.message, 'error'); }
-    }
-
-    async function renameFolder(old) {
-      if (!S.user || !S.folders[old]) return;
-      const v = await openDialog({ title: 'Folder ka naam badlein', input: true, value: old, okText: 'Naam save karein', iconName: 'pen' });
-      if (v == null) return;
-      const name = cleanName(v);
-      if (!name || name === old) return;
-      if (nameTaken(name, old)) { toast(`"${name}" naam ka folder pehle se hai.`, 'error'); return; }
-      const wasCurrent = S.currentFolder === old;
-      const wasSel = S.selFolders.has(old);
-      if (wasCurrent) S.currentFolder = name;
-      if (wasSel) { S.selFolders.delete(old); S.selFolders.add(name); }
-      try {
-        // null bhejne se purani key sach mein delete hoti hai (pehle wala update() bug fix)
-        await db.ref(`hisab_folders/${S.user.uid}`).update({ [name]: S.foldersRaw[old], [old]: null });
-        if (wasCurrent) $('#folderTitle').textContent = name;
-        toast(`Naam badal kar "${name}" ho gaya`, 'success');
-      } catch (e) {
-        if (wasCurrent) S.currentFolder = old;
-        if (wasSel) { S.selFolders.delete(name); S.selFolders.add(old); }
-        toast('Rename nahi hua: ' + e.message, 'error');
-      }
-    }
-
-    async function deleteFolders(names) {
-      names = names.filter(n => S.folders[n]);
-      if (!names.length || !S.user) return;
-      const total = names.reduce((a, n) => a + S.folders[n].files.length, 0);
-      const ok = await openDialog({
-        title: names.length === 1 ? `"${names[0]}" delete karein?` : `${names.length} folders delete karein?`,
-        message: total ? `Inke andar ki ${plural(total, 'file', 'files')} bhi cloud se hamesha ke liye hat jayengi.` : 'Folder khaali hai.',
-        okText: 'Delete karein', danger: true
-      });
-      if (!ok) return;
-      const urls = names.flatMap(n => S.folders[n] ? S.folders[n].files.map(f => f.url) : []);
-      const upd = {}; names.forEach(n => { upd[n] = null; });
-      try {
-        await db.ref(`hisab_folders/${S.user.uid}`).update(upd);
-        names.forEach(n => S.selFolders.delete(n));
-        toast(names.length === 1 ? 'Folder delete ho gaya' : `${names.length} folders delete ho gaye`, 'success');
-        Promise.allSettled(urls.map(delStorage));
-      } catch (e) { toast('Delete nahi hua: ' + e.message, 'error'); }
-      renderFolders();
-    }
-
-    function openFolder(name) {
-      if (!S.folders[name]) return;
-      S.currentFolder = name; S.selFiles.clear();
-      $('#foldersPane').hidden = true; $('#folderPane').hidden = false;
-      $('#folderTitle').textContent = name;
-      renderFiles(); updateFab();
-      $('#content').scrollTop = 0;
-      setTimeout(() => { const c = $('.file'); (c || $('#btnUpload')).focus({ preventScroll: true }); }, 0);
-    }
-    function closeFolder() {
-      const prev = S.currentFolder;
-      S.currentFolder = null; S.selFiles.clear();
-      $('#folderPane').hidden = true; $('#foldersPane').hidden = false;
-      renderFolders(); updateFab();
-      const c = $$('.folder').find(x => x.dataset.name === prev); if (c) c.focus();
-    }
-    $('#btnBack').addEventListener('click', closeFolder);
-    $('#btnRenameCur').addEventListener('click', () => S.currentFolder && renameFolder(S.currentFolder));
-    $('#btnUpload').addEventListener('click', () => $('#hisabInput').click());
-    $('#btnSelectAll').addEventListener('click', toggleSelectAllFiles);
-
-    // =========================================================
-    // 12. PARTY HISAB — files
-    // =========================================================
-    const filesOf = (folder) => (S.folders[folder] ? S.folders[folder].files : []);
-    function renderFiles() {
-      const grid = $('#fileGrid'), folder = S.currentFolder;
-      if (!folder || !S.folders[folder]) return;
-      const focusKey = document.activeElement && document.activeElement.closest('.file') ? document.activeElement.closest('.file').dataset.key : null;
-      const files = filesOf(folder);
-      const pdfs = files.filter(f => f.kind === 'pdf').length;
-      $('#folderSub').textContent = files.length ? `${plural(files.length - pdfs, 'photo', 'photos')}, ${plural(pdfs, 'PDF', 'PDFs')}` : 'Abhi koi file nahi';
-      $('#btnSelectAll').hidden = !files.length;
-      grid.replaceChildren();
-      if (!files.length) {
-        grid.append(emptyState('cloud-arrow-up', 'Is party ki koi file nahi hai', isTouch() ? 'Upar ke button se bill ki photo ya PDF add karein.' : 'Bill ki photo ya PDF add karein. Screenshot Ctrl+V se seedha paste bhi kar sakte hain.',
-          h('button', { class: 'btn btn-primary', style: 'margin-top:16px', onclick: () => $('#hisabInput').click() }, icon('cloud-arrow-up'), 'File add karein')));
-        updateSelBar(); return;
-      }
-      files.forEach(f => {
-        const sel = S.selFiles.has(f.key);
-        grid.append(h('div', {
-          class: 'file' + (sel ? ' selected' : ''), tabindex: '0', role: 'button', dataset: { key: f.key },
-          'aria-label': `${f.name}${sel ? ', selected' : ''}`,
-          onclick: () => { if (S.selFiles.size) toggleFileSel(f.key); else openFileViewer(f.key); }
-        },
-          h('div', { class: 'file-media' },
-            f.kind === 'image'
-              ? h('img', { src: f.url, alt: '', loading: 'lazy', decoding: 'async', class: f.rot ? `rot-${f.rot}` : null })
-              : h('div', { class: 'pdf-tile' }, icon('file-pdf', 'regular'), h('span', { text: 'PDF' }))
-          ),
-          h('div', { class: 'file-cap', text: f.name, title: f.name }),
-          h('label', { class: 'chk', title: 'Select (Space)', onclick: e => e.stopPropagation() },
-            h('input', { type: 'checkbox', checked: sel, 'aria-label': `${f.name} select karein`, onchange: () => toggleFileSel(f.key) }), h('span')),
-          h('button', { class: 'corner-btn', type: 'button', 'aria-label': 'File delete karein', onclick: e => { e.stopPropagation(); deleteFiles([f.key]); } }, icon('trash-can'))
-        ));
-      });
-      if (focusKey) { const c = $$('.file', grid).find(x => x.dataset.key === focusKey); if (c) c.focus({ preventScroll: true }); }
-      updateSelBar();
-    }
-    function toggleFileSel(key) {
-      if (S.selFiles.has(key)) S.selFiles.delete(key); else S.selFiles.add(key);
-      renderFiles();
-      if (V.open) renderViewer();
-    }
-    function toggleSelectAllFiles() {
-      const files = filesOf(S.currentFolder);
-      if (files.length && files.every(f => S.selFiles.has(f.key))) S.selFiles.clear();
-      else files.forEach(f => S.selFiles.add(f.key));
-      renderFiles();
-    }
-
-    $('#hisabInput').addEventListener('change', e => { addHisabFiles(e.target.files); e.target.value = ''; });
-
-    function addHisabFiles(fileList) {
-      if (!S.user || !S.currentFolder) return;
-      const folder = S.currentFolder, uid = S.user.uid; // upload shuru hote hi folder fix
-      const valid = [];
-      for (const f of Array.from(fileList || [])) {
-        const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
-        const isImg = f.type.startsWith('image/');
-        if (isPdf && f.size > CFG.PDF_MAX_MB * 1024 * 1024) toast(`"${f.name}" ${CFG.PDF_MAX_MB} MB se badi hai. Chhoti PDF chunein.`, 'error', 6000);
-        else if (isPdf || isImg) valid.push({ f, isPdf });
-        else toast(`"${f.name}" add nahi ho sakti. Sirf photo ya PDF chalegi.`, 'error', 5000);
-      }
-      if (!valid.length) return;
-      enqueue(async () => {
-        uploadStart(valid.length, 'File');
-        let ok = 0;
-        for (const { f, isPdf } of valid) {
-          if (!S.user || S.user.uid !== uid) break;
-          if (!S.folders[folder]) { toast(`"${folder}" folder ab maujood nahi hai, baaki upload rok diya.`, 'error', 6000); break; }
-          try {
-            const stamp = `${Date.now()}_${rand()}`;
-            let url;
-            if (isPdf) url = await uploadBlob(`hisab_files/${uid}/${folder}/${stamp}_${safeFile(f.name)}`, f, 'application/pdf', showUp);
-            else url = await uploadBlob(`hisab_files/${uid}/${folder}/${stamp}.jpg`, await compressImage(f, ...CFG.HISAB_IMG), 'image/jpeg', showUp);
-            await db.ref(`hisab_folders/${uid}/${folder}/files`).push({
-              name: f.name || (isPdf ? 'Document.pdf' : 'Photo.jpg'),
-              kind: isPdf ? 'pdf' : 'image',
-              type: isPdf ? '📄 PDF' : '🖼️ Photo', // purane format se compatible
-              content: url, rot: 0, ts: Date.now()
-            });
-            ok++;
-          } catch (e) { toast(`"${f.name}" save nahi hui: ${e.message}`, 'error', 6000); }
-          up.done++; showUp(0);
-        }
-        uploadEnd();
-        if (ok) toast(`${plural(ok, 'file', 'files')} "${folder}" mein save ho gayi`, 'success');
-      });
-    }
-
-    async function deleteFiles(keys) {
-      const folder = S.currentFolder;
-      if (!folder || !S.folders[folder] || !S.user) return;
-      const files = S.folders[folder].files.filter(f => keys.includes(f.key));
-      if (!files.length) return;
-      const ok = await openDialog({
-        title: files.length === 1 ? 'Ye file delete karein?' : `${files.length} files delete karein?`,
-        message: files.length === 1 ? `"${files[0].name}" cloud se hamesha ke liye hat jayegi.` : 'Ye sab files cloud se hamesha ke liye hat jayengi.',
-        okText: 'Delete karein', danger: true
-      });
-      if (!ok) return;
-      const upd = { _created: S.folders[folder].created || Date.now() }; // aakhri file hatne par bhi folder bana rahe
-      files.forEach(f => { upd[`files/${f.key}`] = null; });
-      try {
-        await db.ref(`hisab_folders/${S.user.uid}/${folder}`).update(upd);
-        files.forEach(f => S.selFiles.delete(f.key));
-        toast(files.length === 1 ? 'File delete ho gayi' : `${files.length} files delete ho gayi`, 'success');
-        Promise.allSettled(files.map(f => delStorage(f.url)));
-      } catch (e) { toast('Delete nahi hua: ' + e.message, 'error'); }
-      updateSelBar();
-    }
-
-    // Selection bar
-    function selMode() { return S.tab !== 'hisab' ? null : (S.currentFolder ? 'files' : 'folders'); }
-    function updateSelBar() {
-      const mode = selMode();
-      const n = mode === 'files' ? S.selFiles.size : mode === 'folders' ? S.selFolders.size : 0;
-      $('#selBar').classList.toggle('show', n > 0);
-      $('#fab').style.visibility = n > 0 ? 'hidden' : '';
-      if (!n) return;
-      $('#selText').textContent = mode === 'files' ? `${plural(n, 'file', 'files')} chuni gayi` : `${plural(n, 'folder', 'folders')} chune gaye`;
-      $('#selPrint').hidden = mode !== 'files';
-    }
-    $('#selPrint').addEventListener('click', () => printFiles(filesOf(S.currentFolder).filter(f => S.selFiles.has(f.key))));
-    $('#selDelete').addEventListener('click', () => selMode() === 'files' ? deleteFiles([...S.selFiles]) : deleteFolders([...S.selFolders]));
-    $('#selClear').addEventListener('click', clearSelection);
-    function clearSelection() {
-      if (selMode() === 'files') { S.selFiles.clear(); renderFiles(); }
-      else { S.selFolders.clear(); renderFolders(); }
-    }
-
-    // =========================================================
-    // 13. PRINT — images load hone ke baad; PDF naye tab mein
-    // =========================================================
-    async function printFiles(items) {
-      if (!items.length) { toast('Print ke liye pehle files select karein.', 'error'); return; }
-      const pdfs = items.filter(i => i.kind === 'pdf'), imgs = items.filter(i => i.kind === 'image');
-      let blocked = 0;
-      pdfs.forEach(p => { const w = window.open(p.url, '_blank'); if (w) w.opener = null; else blocked++; });
-      if (pdfs.length) {
-        toast(blocked ? 'Browser ne PDF tab block kar diya. Is site ke liye pop-ups allow karein.' : `${plural(pdfs.length, 'PDF', 'PDFs')} naye tab mein khuli hai, wahan se print karein.`, blocked ? 'error' : 'info', 6000);
-      }
-      if (!imgs.length) return;
-      const area = $('#printArea');
-      area.replaceChildren(...imgs.map(i => h('div', { class: 'print-page' }, h('img', { src: i.url, alt: '', class: i.rot ? `rot-${i.rot}` : null }))));
-      await Promise.all($$('img', area).map(img => img.complete ? null : new Promise(r => { img.onload = img.onerror = r; setTimeout(r, 10000); })));
-      window.print();
-    }
-    window.addEventListener('afterprint', () => $('#printArea').replaceChildren());
-
-    // =========================================================
-    // 14. VIEWER (diary + hisab dono)
-    // =========================================================
-    const V = { open: false, mode: null, folder: null, list: [], idx: 0 };
-    const diaryList = () => Object.keys(S.diary).sort().flatMap(d => S.diary[d].map(it => ({ ...it, kind: 'image', date: d, name: fmtDate(d) })));
+    const V = { open: false, list: [], idx: 0 };
+    const diaryList = () => Object.keys(S.diary).sort().flatMap(d => S.diary[d].map(it => ({ ...it, date: d, name: fmtDate(d) })));
     function openDiaryViewer(date, key) {
-      V.mode = 'diary'; V.folder = null; V.list = diaryList();
+      V.list = diaryList();
       V.idx = Math.max(0, V.list.findIndex(x => x.date === date && x.key === key));
-      showViewer();
-    }
-    function openFileViewer(key) {
-      V.mode = 'hisab'; V.folder = S.currentFolder; V.list = filesOf(V.folder).map(f => ({ ...f }));
-      V.idx = Math.max(0, V.list.findIndex(x => x.key === key));
       showViewer();
     }
     function showViewer() { if (!V.list.length) return; V.open = true; V.returnFocus = document.activeElement; $('#viewer').hidden = false; renderViewer(); $('#vClose').focus(); }
     function closeViewer() {
       if (!V.open) return;
-      V.open = false; $('#viewer').hidden = true; $('#vStage').replaceChildren();
+      V.open = false; $('#viewer').hidden = true; $('#vStage').replaceChildren(); lastStageKey = null;
       if (V.returnFocus && document.contains(V.returnFocus)) V.returnFocus.focus({ preventScroll: true });
     }
     function refreshViewer() {
       const cur = V.list[V.idx];
-      V.list = V.mode === 'diary' ? diaryList() : filesOf(V.folder).map(f => ({ ...f }));
+      V.list = diaryList();
       if (!V.list.length) { closeViewer(); return; }
       const i = cur ? V.list.findIndex(x => x.key === cur.key && x.date === cur.date) : -1;
       V.idx = i >= 0 ? i : Math.min(V.idx, V.list.length - 1);
@@ -1790,49 +1235,30 @@
     function renderViewer() {
       const it = V.list[V.idx]; if (!it) return;
       $('#vTitle').textContent = it.name;
-      $('#vSub').textContent = V.mode === 'hisab' ? `${V.folder}: ${V.idx + 1} / ${V.list.length}` : `${V.idx + 1} / ${V.list.length}`;
-      const stage = $('#vStage'), sk = `${it.key}|${it.date || ''}|${it.url}`;
+      $('#vSub').textContent = `${V.idx + 1} / ${V.list.length}`;
+      const stage = $('#vStage'), sk = `${it.key}|${it.date}|${it.url}`;
       if (sk !== lastStageKey || !stage.firstChild) {
         lastStageKey = sk;
-        stage.replaceChildren();
-        if (it.kind === 'pdf') {
-          if (isTouch()) {
-            stage.append(h('div', { class: 'pdf-card' }, h('i', { class: 'fa-regular fa-file-pdf big' }), h('div', { text: it.name, style: 'font-weight:600;max-width:30ch;word-break:break-word' }),
-              h('a', { class: 'btn btn-gold', href: it.url, target: '_blank', rel: 'noopener' }, icon('arrow-up-right-from-square'), 'PDF kholein')));
-          } else stage.append(h('iframe', { src: it.url, title: it.name }));
-        } else stage.append(h('img', { class: 'v-img', src: it.url, alt: it.name, draggable: 'false' }));
+        stage.replaceChildren(h('img', { class: 'v-img', src: it.url, alt: it.name, draggable: 'false' }));
       }
-      const img = $('.v-img', stage);
-      if (img) img.className = 'v-img' + (it.rot ? ` rot-${it.rot}` : '');
+      $('.v-img', stage).className = 'v-img' + (it.rot ? ` rot-${it.rot}` : '');
       $('#vPrev').disabled = V.idx === 0;
       $('#vNext').disabled = V.idx === V.list.length - 1;
-      $('#vRotate').hidden = it.kind !== 'image';
-      $('#vSelectWrap').hidden = V.mode !== 'hisab';
-      $('#vPrint').hidden = V.mode !== 'hisab';
-      if (V.mode === 'hisab') $('#vSelect').checked = S.selFiles.has(it.key);
       $('#vOpen').href = it.url;
     }
     function vStep(d) { const n = V.idx + d; if (n < 0 || n >= V.list.length) return; V.idx = n; renderViewer(); }
     async function vRotate() {
-      const it = V.list[V.idx]; if (!it || it.kind !== 'image' || !S.user) return;
+      const it = V.list[V.idx]; if (!it || !S.user) return;
       const rot = ((it.rot || 0) + 90) % 360; it.rot = rot; renderViewer();
-      try {
-        if (V.mode === 'diary') await db.ref(`documents/${S.user.uid}/${it.date}/${it.key}`).set({ url: it.url, rot, ts: it.ts || 0 });
-        else await db.ref(`hisab_folders/${S.user.uid}/${V.folder}/files/${it.key}`).update({ rot });
-      } catch (e) { toast('Rotation save nahi hua: ' + e.message, 'error'); }
+      try { await db.ref(`documents/${S.user.uid}/${it.date}/${it.key}`).set({ url: it.url, rot, ts: it.ts || 0 }); }
+      catch (e) { toast('Rotation save nahi hua: ' + e.message, 'error'); }
     }
-    async function vDelete() {
-      const it = V.list[V.idx]; if (!it) return;
-      if (V.mode === 'diary') await deleteDiaryItem(it.date, it);
-      else await deleteFiles([it.key]);
-    }
+    async function vDelete() { const it = V.list[V.idx]; if (it) await deleteDiaryItem(it.date, it); }
     $('#vClose').addEventListener('click', closeViewer);
     $('#vPrev').addEventListener('click', () => vStep(-1));
     $('#vNext').addEventListener('click', () => vStep(1));
     $('#vRotate').addEventListener('click', vRotate);
     $('#vDelete').addEventListener('click', vDelete);
-    $('#vPrint').addEventListener('click', () => { const it = V.list[V.idx]; if (it) printFiles([it]); });
-    $('#vSelect').addEventListener('change', () => { const it = V.list[V.idx]; if (it) toggleFileSel(it.key); });
     (() => { // swipe (mobile)
       let x0 = null, y0 = null;
       const st = $('#vStage');
@@ -1845,15 +1271,8 @@
     })();
 
     // =========================================================
-    // 15. KEYBOARD
+    // 12. KEYBOARD
     // =========================================================
-    function gridNav(cards, idx, key) {
-      if (idx < 0) { cards[0] && cards[0].focus(); return; }
-      let cols = 1; const top = cards[0].offsetTop;
-      for (let i = 1; i < cards.length; i++) { if (cards[i].offsetTop > top) break; cols++; }
-      const n = idx + ({ ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols })[key];
-      if (n >= 0 && n < cards.length) { cards[n].focus(); cards[n].scrollIntoView({ block: 'nearest' }); }
-    }
     document.addEventListener('keydown', e => {
       if (!S.user) return;
       const k = e.key;
@@ -1873,89 +1292,29 @@
         else if (k === 'ArrowRight') { e.preventDefault(); vStep(1); }
         else if (k === 'r' || k === 'R') vRotate();
         else if (k === 'Delete') vDelete();
-        else if ((k === 'p' || k === 'P') && V.mode === 'hisab') { e.preventDefault(); printFiles([V.list[V.idx]]); }
-        else if (k === ' ' && V.mode === 'hisab' && e.target.type !== 'checkbox') { e.preventDefault(); toggleFileSel(V.list[V.idx].key); }
         return;
       }
 
       const t = e.target;
-      const typing = (t.tagName === 'INPUT' && t.type !== 'checkbox') || t.tagName === 'TEXTAREA' || t.isContentEditable;
-      if (typing) {
-        if (k === 'Escape') t.blur();
-        if (k === 'ArrowDown' && t.id === 'folderSearch') { e.preventDefault(); const c = $('.folder'); c && c.focus(); }
-        if (k === 'Enter' && t.id === 'folderSearch') { const c = $$('.folder'); if (c.length === 1) openFolder(c[0].dataset.name); }
-        return;
-      }
-      if (e.altKey || (e.metaKey && k !== 'a')) return;
-      if (S.tab !== 'hisab') return;
-
-      const inFolder = !!S.currentFolder;
-      const cards = $$(inFolder ? '#fileGrid .file' : '#folderGrid .folder');
-      const card = t.closest && t.closest(inFolder ? '.file' : '.folder');
-      const idx = card ? cards.indexOf(card) : -1;
-      const onControl = t.tagName === 'BUTTON' || t.tagName === 'A' || t.type === 'checkbox';
-
-      if ((k === '+' || k === 'n' || k === 'N') && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault(); inFolder ? $('#hisabInput').click() : createFolder(); return;
-      }
-      if (k === '/' && !inFolder) { e.preventDefault(); $('#folderSearch').focus(); return; }
-      if (k === 'Escape') {
+      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      // Diary: ← → se pichhla/agla din, T se aaj
+      if (k === 'ArrowLeft' || k === 'ArrowRight') {
+        if (t.closest && t.closest('.thumb, .cal-cell, button')) return;
         e.preventDefault();
-        if (inFolder) { if (S.selFiles.size) clearSelection(); else closeFolder(); }
-        else if (S.selFolders.size) clearSelection();
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && (k === 'a' || k === 'A') && inFolder) { e.preventDefault(); toggleSelectAllFiles(); return; }
-      if ((k === 'p' || k === 'P') && inFolder && !e.ctrlKey) {
-        e.preventDefault();
-        const sel = filesOf(S.currentFolder).filter(f => S.selFiles.has(f.key));
-        printFiles(sel.length ? sel : (idx >= 0 ? [filesOf(S.currentFolder)[idx]] : []));
-        return;
-      }
-      if (e.ctrlKey || e.metaKey) return;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k)) {
-        if (!cards.length) return;
-        e.preventDefault(); gridNav(cards, idx, k); return;
-      }
-      if (k === 'Enter' && idx >= 0 && !onControl) {
-        e.preventDefault();
-        inFolder ? openFileViewer(card.dataset.key) : openFolder(card.dataset.name); return;
-      }
-      if (k === ' ' && idx >= 0 && !onControl) {
-        e.preventDefault();
-        inFolder ? toggleFileSel(card.dataset.key) : toggleFolderSel(card.dataset.name); return;
-      }
-      if (k === 'F2') {
-        e.preventDefault();
-        if (inFolder) renameFolder(S.currentFolder);
-        else if (idx >= 0) renameFolder(card.dataset.name);
-        return;
-      }
-      if (k === 'Delete') {
-        e.preventDefault();
-        if (inFolder) { const keys = S.selFiles.size ? [...S.selFiles] : (idx >= 0 ? [card.dataset.key] : []); if (keys.length) deleteFiles(keys); }
-        else { const names = S.selFolders.size ? [...S.selFolders] : (idx >= 0 ? [card.dataset.name] : []); if (names.length) deleteFolders(names); }
-      }
+        const d = parseKey(S.selectedDate); d.setDate(d.getDate() + (k === 'ArrowRight' ? 1 : -1));
+        selectDate(dateKey(d));
+      } else if (k === 't' || k === 'T') selectDate(todayKey());
     });
 
     // =========================================================
-    // 16. PASTE + DRAG & DROP
+    // 13. PASTE + DRAG & DROP (selected date mein photo)
     // =========================================================
-    function routeFiles(files, fromPaste) {
-      if (!S.user || S.locked || S.dialogOpen || V.open || !files.length) return false;
-      if (S.tab === 'hisab' && S.currentFolder) {
-        const stamp = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(/[,:]/g, '').replace(/\s+/g, '-');
-        addHisabFiles(fromPaste ? files.map((f, i) => new File([f], `Screenshot-${stamp}${files.length > 1 ? '-' + (i + 1) : ''}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`, { type: f.type })) : files);
-        return true;
-      }
-      if (S.tab === 'diary') { addDiaryFiles(files); return true; }
-      if (S.tab === 'hisab') toast('Pehle koi party folder kholein, fir file daalein.', 'info');
-      return false;
-    }
+    function canDrop() { return S.user && !S.locked && !S.dialogOpen && !V.open; }
     document.addEventListener('paste', e => {
       const files = Array.from((e.clipboardData && e.clipboardData.files) || []);
-      if (!files.length) return;
-      if (routeFiles(files, true)) e.preventDefault();
+      if (!files.length || !canDrop()) return;
+      e.preventDefault(); addDiaryFiles(files);
     });
     (() => {
       const c = $('#content'); let depth = 0;
@@ -1966,7 +1325,7 @@
       c.addEventListener('drop', e => {
         if (!hasFiles(e)) return;
         e.preventDefault(); depth = 0; c.classList.remove('dragging');
-        routeFiles(Array.from(e.dataTransfer.files || []), false);
+        if (canDrop()) addDiaryFiles(Array.from(e.dataTransfer.files || []));
       });
     })();
 

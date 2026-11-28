@@ -1,7 +1,7 @@
 {
-  "name": "Dryfu — Diary & Party Hisab",
+  "name": "Dryfu — Daily Diary",
   "short_name": "Dryfu",
-  "description": "Daily diary photos aur party-wise hisab files, PIN lock ke saath.",
+  "description": "Roz ki diary photos, date ke hisab se, PIN lock ke saath.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,8 +11,23 @@
   "theme_color": "#4a1212",
   "lang": "hi-Latn",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

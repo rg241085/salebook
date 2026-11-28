@@ -1,0 +1,7 @@
+# Ye files sirf aapke computer ke liye hain, website par nahi jaati
+update-github.bat
+update-github.sh
+GITHUB-UPDATE-KAISE-KAREIN.txt
+*.zip
+.DS_Store
+Thumbs.db

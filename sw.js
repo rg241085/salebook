@@ -3,7 +3,7 @@
 // - HTML hamesha network se pehle try hota hai (naya version turant milta hai)
 // - Firebase / Google ke requests ko SW chhoota nahi (data hamesha live)
 
-const VERSION = 'dryfu-v2.0.0';
+const VERSION = 'dryfu-v2.1.0';
 const SHELL = [
   './',
   './index.html',

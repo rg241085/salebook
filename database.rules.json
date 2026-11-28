@@ -6,12 +6,6 @@
         ".write": "auth != null && auth.uid === $uid"
       }
     },
-    "hisab_folders": {
-      "$uid": {
-        ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
-      }
-    },
     "settings": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
