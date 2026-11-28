@@ -400,31 +400,38 @@
     }
 
     /* =========================================================
-       CALENDAR (ek button se khulta hai)
+       CALENDAR (floating card, mahine upar-neeche scroll hote hain)
        ========================================================= */
     .sheet-backdrop { position: fixed; inset: 0; z-index: 11000; background: rgba(20, 14, 14, .45); backdrop-filter: blur(2px); display: grid; place-items: center; padding: 20px; }
-    .sheet { width: 100%; max-width: 360px; background: #fff; border-radius: 20px; padding: 18px; box-shadow: var(--shadow-pop); animation: pop .18s ease-out; }
-    .cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
-    .cal-month { font-family: var(--f-display); font-weight: 650; font-size: 1.15rem; letter-spacing: -.015em; margin-right: auto; padding-left: 4px; }
-    .cal-head .icon-btn { width: 36px; height: 36px; border: 1px solid var(--line); }
-    .cal-head .icon-btn.plain { border: 0; }
-    .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
-    .cal-week span { text-align: center; font-size: .75rem; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    .sheet {
+      width: 100%; max-width: 380px; height: min(640px, 84dvh); display: flex; flex-direction: column;
+      background: #fff; border-radius: 22px; box-shadow: var(--shadow-pop); overflow: hidden; animation: pop .18s ease-out;
+    }
+    .cal-head { display: flex; align-items: center; gap: 8px; padding: 16px 14px 8px 20px; }
+    .cal-title { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; margin-right: auto; }
+    .cal-today { min-height: 36px; padding: 0 14px; }
+    .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 14px 8px; border-bottom: 1px solid var(--line-2); }
+    .cal-week span { text-align: center; font-size: .75rem; font-weight: 600; color: var(--muted); }
+    .cal-scroll { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 18px; scroll-behavior: auto; }
+    .cal-mhead {
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; gap: 10px;
+      padding: 14px 6px 8px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(4px);
+    }
+    .cal-mname { font-family: var(--f-display); font-weight: 650; font-size: 1.05rem; letter-spacing: -.015em; }
+    .cal-mstat { margin-left: auto; font-size: .78rem; color: var(--muted); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-blank { display: block; }
     .cal-cell {
-      position: relative; aspect-ratio: 1; border-radius: 11px; display: grid; place-items: center;
+      position: relative; height: 44px; border-radius: 11px; display: grid; place-items: center;
       font-weight: 600; font-size: .92rem; color: var(--ink); transition: background .12s; font-variant-numeric: tabular-nums;
     }
     .cal-cell:hover { background: var(--line-2); }
-    .cal-cell.empty { pointer-events: none; }
+    .cal-cell.future { color: #b5bcc4; }
     .cal-cell.today { box-shadow: inset 0 0 0 2px var(--gold); }
-    .cal-cell.has::after { content: ""; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--bahi); }
+    .cal-cell.has::after { content: ""; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--bahi); }
     .cal-cell.has.many::after { width: 14px; border-radius: 3px; }
     .cal-cell.selected { background: var(--bahi); color: #fff; }
     .cal-cell.selected::after { background: var(--gold); }
-    .cal-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: .85rem; color: var(--muted); }
-    .link-btn { color: var(--bahi); font-weight: 600; font-size: .88rem; }
-    .link-btn:hover { text-decoration: underline; }
 
     /* =========================================================
        VIEWER
@@ -531,9 +538,8 @@
       .photos-actions .btn { flex: 1; }
       .thumbs { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
       .drop-hint { display: none; }
-      .sheet-backdrop { place-items: end stretch; padding: 0; }
-      .sheet { max-width: none; border-radius: 22px 22px 0 0; padding-bottom: calc(18px + var(--safe-b)); }
-      .cal-cell { aspect-ratio: auto; height: 44px; }
+      .sheet-backdrop { place-items: end center; padding: 12px 12px calc(12px + var(--safe-b)); }
+      .sheet { max-width: none; height: min(600px, 80dvh); }
       .upload-card { left: 12px; right: 12px; width: auto; bottom: calc(16px + var(--safe-b)); }
       .install { right: 12px; bottom: calc(16px + var(--safe-b)); }
       .v-stage { padding: 4px 4px calc(14px + var(--safe-b)); }
@@ -715,21 +721,16 @@
     <button class="fab" data-action="new" aria-label="Nayi entry"><i class="fa-solid fa-plus"></i></button>
   </div>
 
-  <!-- ===================== CALENDAR SHEET ===================== -->
+  <!-- ===================== CALENDAR (floating) ===================== -->
   <div id="calSheet" class="sheet-backdrop" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="calMonth">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="calTitle">
       <div class="cal-head">
-        <div class="cal-month" id="calMonth"></div>
-        <button class="icon-btn" id="calPrev" aria-label="Pichhla mahina"><i class="fa-solid fa-chevron-left"></i></button>
-        <button class="icon-btn" id="calNext" aria-label="Agla mahina"><i class="fa-solid fa-chevron-right"></i></button>
-        <button class="icon-btn plain" id="calClose" aria-label="Band karein"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="cal-title" id="calTitle">Calendar</h3>
+        <button class="btn btn-ghost cal-today" id="calToday">Aaj</button>
+        <button class="icon-btn" id="calClose" aria-label="Band karein"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="cal-week"><span>Ra</span><span>So</span><span>Ma</span><span>Bu</span><span>Gu</span><span>Shu</span><span>Sha</span></div>
-      <div class="cal-grid" id="calGrid"></div>
-      <div class="cal-foot">
-        <span id="calMonthStat"></span>
-        <button class="link-btn" id="calToday">Aaj par jayein</button>
-      </div>
+      <div class="cal-week" aria-hidden="true"><span>Ra</span><span>So</span><span>Ma</span><span>Bu</span><span>Gu</span><span>Shu</span><span>Sha</span></div>
+      <div class="cal-scroll" id="calScroll"></div>
     </div>
   </div>
 
@@ -865,7 +866,7 @@
     const S = {
       user: null, pinHash: null, locked: false, changingPin: false, dialogOpen: false,
       lastActive: Date.now(), lockT: null, logoutT: null, busy: 0,
-      nav: 0, selectedDate: todayKey(),
+      selectedDate: todayKey(),
       diary: {},            // date -> [{key,url,rot,ts}]
       notes: {},            // date -> {text, ts}
       q: '',                // search
@@ -1461,41 +1462,59 @@
       } catch (e) { toast('Delete nahi hua: ' + e.message, 'error'); }
     }
 
-    // ---------- Calendar sheet ----------
-    function viewMonth() { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + S.nav); return d; } // setDate(1) = 31 tareekh wala bug fix
+    // ---------- Calendar (floating, upar-neeche scroll hone wala) ----------
+    /** Pehli entry wale mahine (ya kam se kam 12 mahine pehle) se is mahine tak */
+    function calMonths() {
+      const keys = [...Object.keys(S.diary), ...Object.keys(S.notes), S.selectedDate, todayKey()].sort();
+      const now = new Date();
+      let start = parseKey(keys[0]); start = new Date(start.getFullYear(), start.getMonth(), 1);
+      const min = new Date(now.getFullYear(), now.getMonth() - 11, 1);
+      if (start > min) start = min;
+      const lastK = parseKey(keys[keys.length - 1]);
+      const end = new Date(lastK.getFullYear(), lastK.getMonth(), 1);
+      const out = [];
+      for (let d = new Date(start); d <= end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) out.push(d);
+      return out;
+    }
     function openCal() {
-      const d = parseKey(S.selectedDate), now = new Date();
-      S.nav = (d.getFullYear() - now.getFullYear()) * 12 + (d.getMonth() - now.getMonth());
       closeMenu();
-      renderCalendar();
       $('#calSheet').hidden = false;
-      setTimeout(() => { const c = $('#calGrid .selected') || $('#calGrid .cal-cell:not(.empty)'); if (c) c.focus(); }, 30);
+      renderCalendar();
+      const sel = S.selectedDate.slice(0, 7);
+      const block = $(`#calScroll .cal-mblock[data-ym="${sel}"]`);
+      if (block) $('#calScroll').scrollTop = block.offsetTop - 4;
+      setTimeout(() => { const c = $('#calScroll .cal-cell.selected'); if (c) c.focus({ preventScroll: true }); }, 30);
     }
     function closeCal() { $('#calSheet').hidden = true; }
     function renderCalendar() {
-      const d = viewMonth(), y = d.getFullYear(), m = d.getMonth();
-      $('#calMonth').textContent = d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-      const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-      const today = todayKey(), grid = $('#calGrid');
-      grid.replaceChildren();
-      let monthPhotos = 0, monthDays = 0;
-      for (let i = 0; i < first; i++) grid.append(h('div', { class: 'cal-cell empty', 'aria-hidden': 'true' }));
-      for (let dn = 1; dn <= days; dn++) {
-        const k = `${y}-${pad(m + 1)}-${pad(dn)}`;
-        const n = (S.diary[k] || []).length, has = n || !!S.notes[k];
-        if (has) { monthPhotos += n; monthDays++; }
-        const cls = ['cal-cell', k === S.selectedDate && 'selected', k === today && 'today', has && 'has', n > 3 && 'many'].filter(Boolean).join(' ');
-        grid.append(h('button', {
-          class: cls, type: 'button',
-          'aria-label': `${fmtDate(k)}${n ? `, ${plural(n, 'photo', 'photos')}` : ''}${S.notes[k] ? ', note' : ''}`,
-          'aria-pressed': k === S.selectedDate ? 'true' : 'false',
-          onclick: () => { closeCal(); openEntry(k); }
-        }, String(dn)));
+      const sc = $('#calScroll'), keep = sc.scrollTop, today = todayKey();
+      sc.replaceChildren();
+      for (const md of calMonths()) {
+        const y = md.getFullYear(), m = md.getMonth();
+        const first = md.getDay(), days = new Date(y, m + 1, 0).getDate();
+        const grid = h('div', { class: 'cal-grid' });
+        let photos = 0, active = 0;
+        for (let i = 0; i < first; i++) grid.append(h('span', { class: 'cal-blank', 'aria-hidden': 'true' }));
+        for (let dn = 1; dn <= days; dn++) {
+          const k = `${y}-${pad(m + 1)}-${pad(dn)}`;
+          const n = (S.diary[k] || []).length, has = n || !!S.notes[k];
+          if (has) { photos += n; active++; }
+          const cls = ['cal-cell', k === S.selectedDate && 'selected', k === today && 'today', has && 'has', n > 3 && 'many', k > today && 'future'].filter(Boolean).join(' ');
+          grid.append(h('button', {
+            class: cls, type: 'button',
+            'aria-label': `${fmtDate(k)}${n ? `, ${plural(n, 'photo', 'photos')}` : ''}${S.notes[k] ? ', note' : ''}`,
+            'aria-pressed': k === S.selectedDate ? 'true' : 'false',
+            onclick: () => { closeCal(); openEntry(k); }
+          }, String(dn)));
+        }
+        sc.append(h('section', { class: 'cal-mblock', dataset: { ym: `${y}-${pad(m + 1)}` } },
+          h('div', { class: 'cal-mhead' },
+            h('span', { class: 'cal-mname', text: md.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) }),
+            h('span', { class: 'cal-mstat', text: active ? `${plural(active, 'din', 'din')}, ${plural(photos, 'photo', 'photos')}` : 'Koi entry nahi' })),
+          grid));
       }
-      $('#calMonthStat').textContent = monthDays ? `${plural(monthDays, 'din', 'din')}, ${plural(monthPhotos, 'photo', 'photos')}` : 'Is mahine koi entry nahi';
+      sc.scrollTop = keep;
     }
-    $('#calPrev').addEventListener('click', () => { S.nav--; renderCalendar(); });
-    $('#calNext').addEventListener('click', () => { S.nav++; renderCalendar(); });
     $('#calToday').addEventListener('click', () => { closeCal(); openEntry(todayKey()); });
     $('#calClose').addEventListener('click', closeCal);
     $('#calSheet').addEventListener('click', e => { if (e.target.id === 'calSheet') closeCal(); });
