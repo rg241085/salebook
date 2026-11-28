@@ -6,6 +6,12 @@
         ".write": "auth != null && auth.uid === $uid"
       }
     },
+    "diary_notes": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
     "settings": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

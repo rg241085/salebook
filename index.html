@@ -206,19 +206,44 @@
     .lock-link { margin-top: 26px; color: #e6cfc9; font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
 
     /* =========================================================
-       APP SHELL
+       APP SHELL — Evernote jaisa: sidebar | entries ki list | entry
        ========================================================= */
-    .app { display: grid; grid-template-columns: 248px 1fr; height: 100dvh; }
+    .app {
+      display: grid; height: 100dvh;
+      grid-template-columns: 236px 360px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: "side list detail";
+    }
     .sidebar {
-      position: relative; background: var(--bahi-deep); color: #efe1dd;
-      display: flex; flex-direction: column; gap: 4px; padding: 24px 14px 18px;
+      grid-area: side; position: relative; background: var(--bahi-deep); color: #efe1dd;
+      display: flex; flex-direction: column; gap: 4px; padding: 24px 14px 18px; min-height: 0; overflow-y: auto;
     }
     .sidebar::after {
       content: ""; position: absolute; top: 0; bottom: 0; right: 10px; width: 2px;
       background: repeating-linear-gradient(to bottom, var(--gold) 0 10px, transparent 10px 18px); opacity: .45;
     }
-    .sidebar .brand { padding: 0 8px 26px; }
-    .side-foot { margin-top: auto; width: calc(100% - 14px); display: grid; gap: 4px; }
+    .sidebar .brand { padding: 0 8px 22px; }
+    .new-btn {
+      width: calc(100% - 14px); height: 46px; margin-bottom: 14px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--gold); color: #3a2604; font-weight: 700; font-size: .95rem;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12); transition: background .15s, transform .1s;
+    }
+    .new-btn:hover { background: #e4b22f; }
+    .new-btn:active { transform: scale(.98); }
+    .side-link {
+      display: flex; align-items: center; gap: 12px; width: calc(100% - 14px);
+      padding: 11px 14px; border-radius: 12px; color: #d8c2bc; font-weight: 600; text-align: left;
+      transition: background .15s, color .15s;
+    }
+    .side-link i { width: 20px; text-align: center; }
+    .side-link:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+    .side-link.active { background: rgba(255, 255, 255, .11); color: #fff; }
+    .side-link.active i { color: var(--gold); }
+    .side-count { margin-left: auto; font-size: .78rem; font-weight: 500; opacity: .65; font-variant-numeric: tabular-nums; }
+    .side-stat { width: calc(100% - 42px); margin: 18px 14px 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .82rem; color: #cdb5af; }
+    .side-stat b { display: block; color: #fff; font-family: var(--f-display); font-size: 1.3rem; font-weight: 650; letter-spacing: -.01em; }
+    .side-foot { margin-top: auto; padding-top: 18px; width: calc(100% - 14px); display: grid; gap: 4px; }
     .user-chip { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, .18); margin-bottom: 6px; }
     .user-chip .av { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--bahi-deep); display: grid; place-items: center; font-weight: 700; flex: none; }
     .user-chip .em { font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -226,20 +251,9 @@
     .side-act:hover { background: rgba(255, 255, 255, .06); color: #fff; }
     .side-act i { width: 20px; text-align: center; }
 
-    .main { display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
-    .topbar { display: flex; align-items: center; gap: 14px; padding: 22px 32px 18px; }
-    .topbar .brand { display: none; }
-    .page-title { font-family: var(--f-display); font-weight: 650; font-size: 1.75rem; letter-spacing: -.025em; line-height: 1.15; }
-    .page-sub { color: var(--muted); font-size: .9rem; }
-    .topbar-actions { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-    .net-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--gold-soft); color: #6b4a00; font-size: .8rem; font-weight: 600; }
-    .content { flex: 1; overflow-y: auto; padding: 0 32px 48px; position: relative; scroll-behavior: smooth; }
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .mobile-only { display: none; }
-
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); }
+    .topbar { grid-area: top; display: none; }
+    .topbar-actions { margin-left: auto; display: flex; gap: 2px; align-items: center; }
+    .net-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: #6b4a00; font-size: .78rem; font-weight: 600; }
 
     /* Menu popover (mobile) */
     .menu {
@@ -253,43 +267,91 @@
     .menu button.danger, .menu button.danger i { color: var(--danger); }
 
     /* =========================================================
-       DIARY
+       ENTRIES LIST (beech wala hissa)
        ========================================================= */
-    .diary-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 22px; align-items: start; }
-    .cal { padding: 18px; position: sticky; top: 0; }
-    .cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
-    .cal-month { font-family: var(--f-display); font-weight: 650; font-size: 1.15rem; letter-spacing: -.015em; margin-right: auto; padding-left: 4px; }
-    .cal-head .icon-btn { width: 36px; height: 36px; border: 1px solid var(--line); }
-    .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
-    .cal-week span { text-align: center; font-size: .75rem; font-weight: 600; color: var(--muted); padding: 4px 0; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .cal-cell {
-      position: relative; aspect-ratio: 1; border-radius: 11px; display: grid; place-items: center;
-      font-weight: 600; font-size: .92rem; color: var(--ink); transition: background .12s;
-      font-variant-numeric: tabular-nums;
+    .list-pane { grid-area: list; display: flex; flex-direction: column; min-height: 0; background: #fff; border-right: 1px solid var(--line); }
+    .list-head { padding: 22px 18px 14px; display: grid; gap: 12px; border-bottom: 1px solid var(--line); }
+    .list-title-row { display: flex; align-items: center; gap: 10px; }
+    .list-title { font-family: var(--f-display); font-weight: 750; font-size: 1.6rem; letter-spacing: -.03em; line-height: 1.1; }
+    .list-count { margin-left: auto; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .search { position: relative; }
+    .search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .88rem; pointer-events: none; }
+    .search .input { padding-left: 40px; height: 42px; background: #f4f5f7; border-color: transparent; }
+    .search .input:focus { background: #fff; }
+    .entries { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+    .month-head {
+      position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between;
+      padding: 9px 18px; font-size: .8rem; font-weight: 700; color: var(--ink-2);
+      background: rgba(247, 248, 249, .96); backdrop-filter: blur(4px);
+      border-bottom: 1px solid var(--line-2);
     }
-    .cal-cell:hover { background: var(--line-2); }
-    .cal-cell.empty { pointer-events: none; }
-    .cal-cell.today { box-shadow: inset 0 0 0 2px var(--gold); }
-    .cal-cell.has::after {
-      content: ""; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
-      width: 5px; height: 5px; border-radius: 50%; background: var(--bahi);
+    .month-head span:last-child { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .entry {
+      position: relative; display: flex; gap: 12px; padding: 14px 16px 14px 14px;
+      border-bottom: 1px solid var(--line-2); cursor: pointer; outline: none; transition: background .12s;
     }
-    .cal-cell.has.many::after { width: 14px; border-radius: 3px; }
-    .cal-cell.selected { background: var(--bahi); color: #fff; }
-    .cal-cell.selected::after { background: var(--gold); }
-    .cal-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: .85rem; color: var(--muted); }
-    .link-btn { color: var(--bahi); font-weight: 600; font-size: .88rem; }
-    .link-btn:hover { text-decoration: underline; }
+    .entry:hover { background: #fafafa; }
+    .entry:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); }
+    .entry.active { background: var(--bahi-soft); }
+    .entry.active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--bahi); }
+    .entry-day { width: 44px; flex: none; text-align: center; padding-top: 1px; }
+    .entry-day .d { display: block; font-family: var(--f-display); font-weight: 750; font-size: 1.6rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .entry-day .m { display: block; margin-top: 4px; font-size: .72rem; font-weight: 600; color: var(--muted); }
+    .entry.active .entry-day .d { color: var(--bahi); }
+    .entry-main { flex: 1; min-width: 0; }
+    .entry-top { display: flex; align-items: center; gap: 6px; }
+    .entry-wk { font-weight: 700; font-size: .95rem; }
+    .entry-snip {
+      margin-top: 3px; font-size: .88rem; color: var(--ink-2); white-space: pre-line; word-break: break-word;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .entry-snip.muted { color: var(--muted); }
+    .entry-meta { display: flex; gap: 12px; margin-top: 7px; font-size: .78rem; color: var(--muted); }
+    .entry-meta i { margin-right: 4px; }
+    .entry-thumb { position: relative; width: 66px; height: 66px; flex: none; border-radius: 10px; overflow: hidden; background: var(--line-2); border: 1px solid var(--line); }
+    .entry-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .entry-thumb img.rot-90, .entry-thumb img.rot-270 { transform: rotate(var(--r)); }
+    .entry-thumb img.rot-90 { --r: 90deg; }
+    .entry-thumb img.rot-270 { --r: 270deg; }
+    .entry-thumb .more { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 6px; background: rgba(20, 14, 14, .72); color: #fff; font-size: .7rem; font-weight: 700; }
+    .today-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--gold-soft); color: #6b4a00; font-size: .72rem; font-weight: 700; }
 
-    .day { padding: 22px; min-height: 420px; }
-    .day-head { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-    .day-date { font-family: var(--f-display); font-weight: 750; font-size: 2.6rem; line-height: .95; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-    .day-meta { padding-bottom: 3px; }
-    .day-meta .wk { font-weight: 600; }
-    .day-meta .ct { color: var(--muted); font-size: .88rem; }
-    .today-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--gold-soft); color: #6b4a00; font-size: .75rem; font-weight: 700; vertical-align: 2px; }
-    .day-actions { margin-left: auto; display: flex; gap: 8px; }
+    /* =========================================================
+       ENTRY DETAIL (daayein — "page")
+       ========================================================= */
+    .detail-pane { grid-area: detail; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); }
+    .detail-bar { display: flex; align-items: center; gap: 4px; padding: 12px 20px; border-bottom: 1px solid var(--line-2); }
+    .detail-bar .icon-btn { color: var(--ink-2); }
+    .detail-bar .icon-btn.danger:hover { background: #fdecea; color: var(--danger); }
+    .icon-btn:disabled { opacity: .35; cursor: default; background: none !important; }
+    .bar-spacer { flex: 1; }
+    .bar-link { color: var(--bahi); font-weight: 600; font-size: .88rem; padding: 8px 10px; border-radius: 8px; }
+    .bar-link:hover { background: var(--bahi-soft); }
+    .back-btn { display: none; }
+    .detail-scroll { flex: 1; overflow-y: auto; }
+    .page { max-width: 840px; padding: 34px 48px 64px; }
+    .page-head { position: relative; padding-bottom: 20px; margin-bottom: 24px; }
+    .page-head::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: repeating-linear-gradient(to right, var(--gold) 0 10px, transparent 10px 18px); opacity: .75;
+    }
+    .page-date { font-family: var(--f-display); font-weight: 750; font-size: 2.9rem; line-height: 1; letter-spacing: -.04em; }
+    .page-sub { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink-2); font-weight: 600; }
+
+    .note-wrap { margin-bottom: 30px; }
+    .note {
+      display: block; width: 100%; min-height: 96px; padding: 0; border: 0; outline: none; resize: none; background: transparent;
+      font-family: var(--f-body); font-size: 1.06rem; line-height: 1.7; color: var(--ink);
+    }
+    .note::placeholder { color: #a3aab3; }
+    .note-status { min-height: 1.3em; margin-top: 6px; font-size: .8rem; color: var(--muted); }
+    .note-status.ok { color: var(--pista); }
+    .note-status.err { color: var(--danger); }
+
+    .photos-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .photos-head h3 { margin-right: auto; font-size: 1.02rem; font-weight: 700; }
+    .photos-head h3 span { color: var(--muted); font-weight: 500; }
+    .photos-actions { display: flex; gap: 8px; }
 
     .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
     .thumb {
@@ -314,17 +376,55 @@
     }
     .thumb:hover .corner-btn, .thumb:focus-within .corner-btn { opacity: 1; }
 
-    .drop-hint { margin-top: 18px; font-size: .84rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
-    .content.dragging::before {
-      content: "Yahan chhod dein — file upload ho jayegi"; position: absolute; inset: 0 32px 48px; z-index: 50;
+    .photo-drop {
+      grid-column: 1 / -1; display: grid; place-items: center; gap: 6px; padding: 30px 16px; text-align: center;
+      border: 2px dashed var(--line); border-radius: var(--r-card); color: var(--muted); font-size: .9rem;
+    }
+    .photo-drop i { font-size: 1.5rem; color: #b5bcc4; }
+    .drop-hint { margin-top: 16px; font-size: .82rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+    #content.dragging::before {
+      content: "Yahan chhod dein, photo is din mein save ho jayegi"; position: absolute; inset: 12px; z-index: 50;
       display: grid; place-items: center; border: 3px dashed var(--bahi); border-radius: var(--r-panel);
-      background: rgba(246, 233, 230, .92); color: var(--bahi); font-weight: 700; font-size: 1.1rem;
+      background: rgba(246, 233, 230, .94); color: var(--bahi); font-weight: 700; font-size: 1.05rem; text-align: center; padding: 20px;
     }
 
     .empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--muted); }
     .empty-ic { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 18px; background: var(--line-2); display: grid; place-items: center; font-size: 1.4rem; color: var(--ink-2); }
     .empty h4 { color: var(--ink); font-size: 1.02rem; margin-bottom: 4px; }
     .empty p { max-width: 40ch; margin: 0 auto; font-size: .9rem; }
+
+    .fab {
+      position: fixed; right: 18px; bottom: calc(20px + var(--safe-b)); z-index: 800;
+      width: 58px; height: 58px; border-radius: 18px; background: var(--gold); color: #3a2604;
+      font-size: 1.35rem; display: none; place-items: center; box-shadow: 0 10px 24px -8px rgba(122, 80, 0, .6);
+    }
+
+    /* =========================================================
+       CALENDAR (ek button se khulta hai)
+       ========================================================= */
+    .sheet-backdrop { position: fixed; inset: 0; z-index: 11000; background: rgba(20, 14, 14, .45); backdrop-filter: blur(2px); display: grid; place-items: center; padding: 20px; }
+    .sheet { width: 100%; max-width: 360px; background: #fff; border-radius: 20px; padding: 18px; box-shadow: var(--shadow-pop); animation: pop .18s ease-out; }
+    .cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .cal-month { font-family: var(--f-display); font-weight: 650; font-size: 1.15rem; letter-spacing: -.015em; margin-right: auto; padding-left: 4px; }
+    .cal-head .icon-btn { width: 36px; height: 36px; border: 1px solid var(--line); }
+    .cal-head .icon-btn.plain { border: 0; }
+    .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
+    .cal-week span { text-align: center; font-size: .75rem; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-cell {
+      position: relative; aspect-ratio: 1; border-radius: 11px; display: grid; place-items: center;
+      font-weight: 600; font-size: .92rem; color: var(--ink); transition: background .12s; font-variant-numeric: tabular-nums;
+    }
+    .cal-cell:hover { background: var(--line-2); }
+    .cal-cell.empty { pointer-events: none; }
+    .cal-cell.today { box-shadow: inset 0 0 0 2px var(--gold); }
+    .cal-cell.has::after { content: ""; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--bahi); }
+    .cal-cell.has.many::after { width: 14px; border-radius: 3px; }
+    .cal-cell.selected { background: var(--bahi); color: #fff; }
+    .cal-cell.selected::after { background: var(--gold); }
+    .cal-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: .85rem; color: var(--muted); }
+    .link-btn { color: var(--bahi); font-weight: 600; font-size: .88rem; }
+    .link-btn:hover { text-decoration: underline; }
 
     /* =========================================================
        VIEWER
@@ -374,7 +474,7 @@
     .toast-info i { color: var(--gold); }
 
     .upload-card {
-      position: fixed; left: 268px; bottom: 24px; z-index: 950; width: 300px;
+      position: fixed; right: 24px; bottom: 24px; z-index: 950; width: 300px;
       background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-pop); border: 1px solid var(--line);
     }
     .upload-card .row { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .9rem; }
@@ -396,30 +496,44 @@
     /* =========================================================
        RESPONSIVE
        ========================================================= */
-    @media (max-width: 1080px) {
-      .diary-layout { grid-template-columns: 300px minmax(0, 1fr); }
-    }
-    @media (max-width: 880px) {
-      .app { grid-template-columns: 1fr; }
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 330px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas: "top top" "list detail";
+      }
       .sidebar { display: none; }
-      .topbar { background: var(--bahi-deep); color: #fff; padding: calc(10px + var(--safe-t)) 10px 10px 16px; gap: 10px; }
-      .topbar .brand { display: flex; }
+      .topbar { display: flex; align-items: center; gap: 10px; background: var(--bahi-deep); color: #fff; padding: calc(10px + var(--safe-t)) 8px 10px 16px; }
       .topbar .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
-      .topbar .titles { display: none; }
       .topbar .brand-name { font-size: 1.2rem; }
       .topbar .icon-btn:hover { background: rgba(255, 255, 255, .1); }
-      .mobile-only { display: inline-grid; }
-      .content { padding: 16px 14px calc(40px + var(--safe-b)); }
-      .content.dragging::before { inset: 8px; }
-      .diary-layout { grid-template-columns: 1fr; gap: 14px; }
-      .cal { position: static; padding: 14px; }
-      .cal-cell { aspect-ratio: auto; height: 42px; }
-      .day { padding: 16px; min-height: 0; }
-      .day-date { font-size: 2.1rem; }
-      .day-actions { margin-left: 0; width: 100%; }
-      .day-actions .btn { flex: 1; }
+      .page { padding: 28px 32px 56px; }
+      .upload-card { right: 16px; }
+    }
+    @media (max-width: 720px) {
+      .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "list"; }
+      .detail-pane { display: none; }
+      .app.show-detail .list-pane { display: none; }
+      .app.show-detail .detail-pane { display: flex; grid-area: list; }
+      .app.show-detail .fab { display: none; }
+      .fab { display: grid; }
+      .back-btn { display: inline-grid; }
+      .bar-link { display: none; }
+      .list-pane { border-right: 0; }
+      .list-head { padding: 16px 14px 12px; }
+      .list-title { font-size: 1.4rem; }
+      .entry { padding: 13px 14px 13px 10px; }
+      .entries { padding-bottom: calc(90px + var(--safe-b)); }
+      .detail-bar { padding: 8px; }
+      .page { padding: 20px 16px calc(40px + var(--safe-b)); }
+      .page-date { font-size: 2.3rem; }
+      .photos-actions { width: 100%; }
+      .photos-actions .btn { flex: 1; }
       .thumbs { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
       .drop-hint { display: none; }
+      .sheet-backdrop { place-items: end stretch; padding: 0; }
+      .sheet { max-width: none; border-radius: 22px 22px 0 0; padding-bottom: calc(18px + var(--safe-b)); }
+      .cal-cell { aspect-ratio: auto; height: 44px; }
       .upload-card { left: 12px; right: 12px; width: auto; bottom: calc(16px + var(--safe-b)); }
       .install { right: 12px; bottom: calc(16px + var(--safe-b)); }
       .v-stage { padding: 4px 4px calc(14px + var(--safe-b)); }
@@ -523,6 +637,10 @@
           <div class="brand-sub">Roz ki diary, cloud par</div>
         </div>
       </div>
+      <button class="new-btn" data-action="new" title="Aaj ki entry (N)"><i class="fa-solid fa-plus"></i>Nayi entry</button>
+      <button class="side-link active" data-action="all"><i class="fa-solid fa-book-open"></i>Sabhi entries<span class="side-count" id="sideCount"></span></button>
+      <button class="side-link" data-action="calendar" title="Calendar (C)"><i class="fa-regular fa-calendar"></i>Calendar</button>
+      <div class="side-stat" id="sideStat"></div>
       <div class="side-foot">
         <div class="user-chip"><div class="av" id="userAv">D</div><div class="em" id="userEmail"></div></div>
         <button class="side-act" data-action="lock"><i class="fa-solid fa-lock"></i>Abhi lock karein</button>
@@ -531,63 +649,88 @@
       </div>
     </aside>
 
-    <div class="main">
-      <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark"><svg><use href="#almond" /></svg></div>
-          <div class="brand-name">Dryfu</div>
-        </div>
-        <div class="titles">
-          <h1 class="page-title" id="pageTitle">Daily diary</h1>
-          <div class="page-sub" id="pageSub"></div>
-        </div>
-        <div class="topbar-actions">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><svg><use href="#almond" /></svg></div>
+        <div class="brand-name">Dryfu</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-action="calendar" aria-label="Calendar kholein"><i class="fa-regular fa-calendar"></i></button>
+        <button class="icon-btn" data-action="lock" aria-label="Lock karein"><i class="fa-solid fa-lock"></i></button>
+        <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+      </div>
+    </header>
+
+    <section class="list-pane" aria-label="Diary entries">
+      <div class="list-head">
+        <div class="list-title-row">
+          <h1 class="list-title">Diary</h1>
           <span class="net-pill" id="netPill" hidden><i class="fa-solid fa-wifi"></i>Offline</span>
-          <button class="icon-btn mobile-only" data-action="lock" aria-label="Lock karein"><i class="fa-solid fa-lock"></i></button>
-          <button class="icon-btn mobile-only" id="menuBtn" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          <span class="list-count" id="listCount"></span>
         </div>
-      </header>
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="search" class="input" placeholder="Note ya tareekh se dhoondhein" autocomplete="off" aria-label="Entries dhoondhein">
+        </div>
+      </div>
+      <div class="entries" id="entryList" role="listbox" aria-label="Entries"></div>
+    </section>
 
-      <main class="content" id="content">
-        <!-- ===== DIARY ===== -->
-        <section id="diaryView" class="view active" aria-label="Daily diary">
-          <div class="diary-layout">
-            <div class="panel cal">
-              <div class="cal-head">
-                <div class="cal-month" id="calMonth"></div>
-                <button class="icon-btn" id="calPrev" aria-label="Pichhla mahina"><i class="fa-solid fa-chevron-left"></i></button>
-                <button class="icon-btn" id="calNext" aria-label="Agla mahina"><i class="fa-solid fa-chevron-right"></i></button>
-              </div>
-              <div class="cal-week"><span>Ra</span><span>So</span><span>Ma</span><span>Bu</span><span>Gu</span><span>Shu</span><span>Sha</span></div>
-              <div class="cal-grid" id="calGrid"></div>
-              <div class="cal-foot">
-                <span id="calMonthStat"></span>
-                <button class="link-btn" id="calToday">Aaj par jayein</button>
-              </div>
-            </div>
-
-            <div class="panel day">
-              <div class="day-head">
-                <div class="day-date" id="dayDate"></div>
-                <div class="day-meta">
-                  <div class="wk" id="dayWeek"></div>
-                  <div class="ct" id="dayCount"></div>
-                </div>
-                <div class="day-actions">
-                  <button class="btn btn-primary" id="btnCamera"><i class="fa-solid fa-camera"></i><span>Camera</span></button>
-                  <button class="btn btn-ghost" id="btnGallery"><i class="fa-solid fa-images"></i><span>Gallery se</span></button>
-                </div>
-              </div>
-              <div class="thumbs" id="dayGrid"></div>
-              <p class="drop-hint"><i class="fa-regular fa-keyboard"></i>Photo yahan drag karein ya Ctrl+V se paste karein. ← → se pichhla ya agla din, T se aaj.</p>
-            </div>
+    <section class="detail-pane" id="content" aria-label="Entry">
+      <div class="detail-bar">
+        <button class="icon-btn back-btn" id="backBtn" aria-label="Wapas list par"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="bar-link" id="todayBtn" title="Aaj (T)">Aaj par jayein</button>
+        <span class="bar-spacer"></span>
+        <button class="icon-btn" id="prevDay" aria-label="Pichhla din" title="Pichhla din (←)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="icon-btn" id="nextDay" aria-label="Agla din" title="Agla din (→)"><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="icon-btn" data-action="calendar" aria-label="Calendar kholein" title="Calendar (C)"><i class="fa-regular fa-calendar"></i></button>
+        <button class="icon-btn danger" id="delEntry" aria-label="Puri entry delete karein" title="Puri entry delete karein"><i class="fa-solid fa-trash-can"></i></button>
+      </div>
+      <div class="detail-scroll" id="detailScroll">
+        <article class="page">
+          <header class="page-head">
+            <h2 class="page-date" id="pageDate"></h2>
+            <div class="page-sub" id="pageSub"></div>
+          </header>
+          <div class="note-wrap">
+            <label for="noteInput" class="sr-only">Is din ka note</label>
+            <textarea id="noteInput" class="note" rows="3" maxlength="5000" placeholder="Is din ke baare mein likhein: kis party ka bill, kitna payment hua, koi zaroori baat..."></textarea>
+            <div class="note-status" id="noteStatus" aria-live="polite"></div>
           </div>
-        </section>
+          <section aria-label="Photos">
+            <div class="photos-head">
+              <h3>Photos <span id="photoCount"></span></h3>
+              <div class="photos-actions">
+                <button class="btn btn-primary" id="btnCamera"><i class="fa-solid fa-camera"></i><span>Camera</span></button>
+                <button class="btn btn-ghost" id="btnGallery"><i class="fa-solid fa-images"></i><span>Gallery se</span></button>
+              </div>
+            </div>
+            <div class="thumbs" id="dayGrid"></div>
+            <p class="drop-hint"><i class="fa-regular fa-keyboard"></i>Photo yahan drag karein ya Ctrl+V se paste karein. ↑↓ se entries, ← → se din, N se nayi entry, C se calendar.</p>
+          </section>
+        </article>
+      </div>
+    </section>
 
-      </main>
+    <button class="fab" data-action="new" aria-label="Nayi entry"><i class="fa-solid fa-plus"></i></button>
+  </div>
 
+  <!-- ===================== CALENDAR SHEET ===================== -->
+  <div id="calSheet" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="calMonth">
+      <div class="cal-head">
+        <div class="cal-month" id="calMonth"></div>
+        <button class="icon-btn" id="calPrev" aria-label="Pichhla mahina"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="icon-btn" id="calNext" aria-label="Agla mahina"><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="icon-btn plain" id="calClose" aria-label="Band karein"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cal-week"><span>Ra</span><span>So</span><span>Ma</span><span>Bu</span><span>Gu</span><span>Shu</span><span>Sha</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-foot">
+        <span id="calMonthStat"></span>
+        <button class="link-btn" id="calToday">Aaj par jayein</button>
+      </div>
     </div>
-
   </div>
 
   <div id="menu" class="menu" role="menu" hidden>
@@ -724,6 +867,8 @@
       lastActive: Date.now(), lockT: null, logoutT: null, busy: 0,
       nav: 0, selectedDate: todayKey(),
       diary: {},            // date -> [{key,url,rot,ts}]
+      notes: {},            // date -> {text, ts}
+      q: '',                // search
       listeners: []
     };
     let freshLogin = false;
@@ -994,15 +1139,15 @@
 
       $('#loginScreen').hidden = true; $('#app').hidden = false; $('#splash').hidden = true;
       $('#loginPass').value = '';
-      updateHeader();
-      renderCalendar(); renderDay();
+      renderAll();
       attachListeners(user.uid);
       migrateDiary(user.uid);
       bumpActivity();
     });
 
     async function logout(msg) {
-      closeViewer(); closeMenu();
+      try { await flushNote(); } catch (e) { }
+      closeViewer(); closeMenu(); closeCal();
       if (dialogResolve) dialogResolve(null);
       detachAll();
       clearTimeout(S.lockT); clearTimeout(S.logoutT);
@@ -1012,9 +1157,13 @@
       if (msg) toast(msg, 'info', 5000);
     }
     function resetState() {
-      S.diary = {};
+      S.diary = {}; S.notes = {}; S.q = '';
       S.pinHash = null; S.locked = false; S.changingPin = false;
-      $('#dayGrid').replaceChildren();
+      clearTimeout(noteTimer); noteDirty = false; notePendingDate = null;
+      S.selectedDate = todayKey();
+      $('#dayGrid').replaceChildren(); $('#entryList').replaceChildren();
+      $('#search').value = ''; $('#noteInput').value = '';
+      $('#app').classList.remove('show-detail');
     }
 
     // =========================================================
@@ -1037,18 +1186,28 @@
     let offlineT = null;
     function attachListeners(uid) {
       const dRef = db.ref(`documents/${uid}`);
+      const nRef = db.ref(`diary_notes/${uid}`);
       const cRef = db.ref('.info/connected');
       dRef.on('value', snap => {
         S.diary = normDiary(snap.val());
-        renderCalendar(); renderDay();
+        renderList(); renderEntry(false); renderSideStat();
+        if (!$('#calSheet').hidden) renderCalendar();
         if (V.open) refreshViewer();
       }, err => toast('Diary load nahi hui: ' + err.message, 'error', 6000));
+      nRef.on('value', snap => {
+        S.notes = {};
+        for (const [k, v] of Object.entries(snap.val() || {})) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v && typeof v.text === 'string' && v.text.trim()) S.notes[k] = { text: v.text, ts: v.ts || 0 };
+        }
+        renderList(); renderEntry(false); renderSideStat();
+        if (!$('#calSheet').hidden) renderCalendar();
+      }, err => toast('Notes load nahi hue: ' + err.message, 'error', 6000));
       cRef.on('value', snap => {
         clearTimeout(offlineT);
         if (snap.val()) $('#netPill').hidden = true;
         else offlineT = setTimeout(() => { $('#netPill').hidden = false; }, 2500);
       });
-      S.listeners = [dRef, cRef];
+      S.listeners = [dRef, nRef, cRef];
     }
     function detachAll() { S.listeners.forEach(r => r.off()); S.listeners = []; clearTimeout(offlineT); }
 
@@ -1080,8 +1239,9 @@
     // =========================================================
     // 9. HEADER + MENU
     // =========================================================
-    function updateHeader() {
-      $('#pageSub').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    function newEntry() {
+      S.q = ''; $('#search').value = '';
+      openEntry(todayKey(), { focusNote: true });
     }
     document.addEventListener('click', e => {
       const act = e.target.closest('[data-action]');
@@ -1089,6 +1249,9 @@
         closeMenu();
         const a = act.dataset.action;
         if (a === 'lock') { if (S.pinHash) lockApp(); }
+        else if (a === 'new') newEntry();
+        else if (a === 'calendar') openCal();
+        else if (a === 'all') { S.q = ''; $('#search').value = ''; renderList(); $('#entryList').scrollTop = 0; if (isMobile()) setMobileDetail(false); }
         else if (a === 'changepin') startChangePin();
         else if (a === 'logout') confirmLogout();
         return;
@@ -1106,56 +1269,131 @@
     }
 
     // =========================================================
-    // 10. DIARY
+    // 10. DIARY — entries list, entry page, note, calendar
     // =========================================================
-    function viewMonth() { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + S.nav); return d; } // setDate(1) = 31 tareekh wala bug fix
-    function renderCalendar() {
-      const d = viewMonth(), y = d.getFullYear(), m = d.getMonth();
-      $('#calMonth').textContent = d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-      const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-      const today = todayKey(), grid = $('#calGrid');
-      grid.replaceChildren();
-      let monthPhotos = 0, monthDays = 0;
-      for (let i = 0; i < first; i++) grid.append(h('div', { class: 'cal-cell empty', 'aria-hidden': 'true' }));
-      for (let dn = 1; dn <= days; dn++) {
-        const k = `${y}-${pad(m + 1)}-${pad(dn)}`;
-        const n = (S.diary[k] || []).length;
-        if (n) { monthPhotos += n; monthDays++; }
-        const cls = ['cal-cell', k === S.selectedDate && 'selected', k === today && 'today', n && 'has', n > 3 && 'many'].filter(Boolean).join(' ');
-        grid.append(h('button', {
-          class: cls, type: 'button',
-          'aria-label': `${fmtDate(k)}${n ? `, ${plural(n, 'photo', 'photos')}` : ''}`,
-          'aria-pressed': k === S.selectedDate ? 'true' : 'false',
-          onclick: () => selectDate(k)
-        }, String(dn)));
-      }
-      $('#calMonthStat').textContent = monthPhotos ? `${plural(monthPhotos, 'photo', 'photos')}, ${plural(monthDays, 'din', 'din')}` : 'Is mahine koi photo nahi';
+    const isMobile = () => window.matchMedia('(max-width: 720px)').matches;
+    const weekday = (k) => parseKey(k).toLocaleDateString('en-IN', { weekday: 'long' });
+    const longDate = (k) => parseKey(k).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    const noteText = (k) => (S.notes[k] && S.notes[k].text) || '';
+    function relLabel(k) {
+      if (k === todayKey()) return 'Aaj';
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      return k === dateKey(y) ? 'Kal' : '';
     }
-    function selectDate(k) {
-      S.selectedDate = k;
-      const d = parseKey(k), now = new Date();
-      S.nav = (d.getFullYear() - now.getFullYear()) * 12 + (d.getMonth() - now.getMonth());
-      renderCalendar(); renderDay();
-    }
-    $('#calPrev').addEventListener('click', () => { S.nav--; renderCalendar(); });
-    $('#calNext').addEventListener('click', () => { S.nav++; renderCalendar(); });
-    $('#calToday').addEventListener('click', () => selectDate(todayKey()));
-
     function emptyState(ic, title, sub, action) {
       return h('div', { class: 'empty' }, h('div', { class: 'empty-ic' }, icon(ic)), h('h4', { text: title }), h('p', { text: sub }), action || null);
     }
-    function renderDay() {
+
+    /** Jin dino mein photo ya note hai + aaj + chuna hua din; naye pehle */
+    function entryKeys() {
+      const keys = [...new Set([...Object.keys(S.diary), ...Object.keys(S.notes), todayKey(), S.selectedDate])].sort().reverse();
+      const q = S.q.trim().toLowerCase();
+      if (!q) return keys;
+      return keys.filter(k => noteText(k).toLowerCase().includes(q) || `${longDate(k)} ${weekday(k)} ${k}`.toLowerCase().includes(q));
+    }
+    // Click ke beech (mousedown -> mouseup) list dobara bane to click kho jata hai;
+    // isliye pointer daba ho tab render ko pointerup ke baad tak taal dete hain.
+    let pointerIsDown = false; const deferred = new Set();
+    document.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
+    const releasePointer = () => {
+      pointerIsDown = false;
+      if (deferred.size) { const fns = [...deferred]; deferred.clear(); setTimeout(() => fns.forEach(f => f()), 0); }
+    };
+    document.addEventListener('pointerup', releasePointer, true);
+    document.addEventListener('pointercancel', releasePointer, true);
+    function whenFree(fn) { if (pointerIsDown) { deferred.add(fn); return true; } return false; }
+
+    function renderAll() { renderList(); renderEntry(true); renderSideStat(); if (!$('#calSheet').hidden) renderCalendar(); }
+
+    function renderList() {
+      if (whenFree(renderList)) return;
+      const list = $('#entryList');
+      const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest('.entry');
+      const real = new Set([...Object.keys(S.diary), ...Object.keys(S.notes)]).size;
+      $('#listCount').textContent = plural(real, 'entry', 'entries');
+      $('#sideCount').textContent = real || '';
+      const keys = entryKeys();
+      list.replaceChildren();
+      if (!keys.length) {
+        list.append(emptyState('magnifying-glass', 'Kuch nahi mila', `"${S.q.trim()}" kisi note ya tareekh mein nahi hai.`));
+        return;
+      }
+      let month = '';
+      for (const k of keys) {
+        if (k.slice(0, 7) !== month) {
+          month = k.slice(0, 7);
+          const n = keys.filter(x => x.slice(0, 7) === month).length;
+          list.append(h('div', { class: 'month-head' },
+            h('span', { text: parseKey(k).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) }),
+            h('span', { text: String(n) })));
+        }
+        list.append(entryRow(k));
+      }
+      if (focused) { const r = $(`.entry[data-date="${S.selectedDate}"]`); if (r) r.focus({ preventScroll: true }); }
+    }
+    function entryRow(k) {
+      const photos = S.diary[k] || [], note = noteText(k).trim(), rel = relLabel(k), active = k === S.selectedDate, d = parseKey(k);
+      const meta = [];
+      if (photos.length) meta.push(h('span', null, icon('image', 'regular'), plural(photos.length, 'photo', 'photos')));
+      if (note) meta.push(h('span', null, icon('note-sticky', 'regular'), 'Note'));
+      return h('div', {
+        class: 'entry' + (active ? ' active' : ''), role: 'option', tabindex: active ? '0' : '-1',
+        'aria-selected': active ? 'true' : 'false', 'aria-label': `${longDate(k)}, ${weekday(k)}`,
+        dataset: { date: k }, onclick: () => openEntry(k)
+      },
+        h('div', { class: 'entry-day' }, h('span', { class: 'd', text: String(d.getDate()) }), h('span', { class: 'm', text: d.toLocaleDateString('en-IN', { month: 'short' }) })),
+        h('div', { class: 'entry-main' },
+          h('div', { class: 'entry-top' }, h('span', { class: 'entry-wk', text: weekday(k) }), rel ? h('span', { class: 'today-tag', text: rel }) : null),
+          note ? h('div', { class: 'entry-snip', text: note })
+            : h('div', { class: 'entry-snip muted', text: photos.length ? 'Koi note nahi' : 'Khaali hai. Photo ya note jodein.' }),
+          meta.length ? h('div', { class: 'entry-meta' }, meta) : null
+        ),
+        photos.length ? h('div', { class: 'entry-thumb' },
+          h('img', { src: photos[0].url, alt: '', loading: 'lazy', decoding: 'async', class: photos[0].rot ? `rot-${photos[0].rot}` : null }),
+          photos.length > 1 ? h('span', { class: 'more', text: `+${photos.length - 1}` }) : null) : null
+      );
+    }
+
+    function openEntry(k, opts = {}) {
+      if (k !== S.selectedDate) { flushNote(); S.selectedDate = k; renderEntry(true); }
+      renderList();
+      if (isMobile()) setMobileDetail(true);
+      const row = $(`.entry[data-date="${k}"]`); if (row) row.scrollIntoView({ block: 'nearest' });
+      if (opts.focusNote) setTimeout(() => $('#noteInput').focus(), 60);
+      else if (opts.focusRow && row) row.focus({ preventScroll: true });
+    }
+    function shiftDay(n) { const d = parseKey(S.selectedDate); d.setDate(d.getDate() + n); openEntry(dateKey(d)); }
+    function setMobileDetail(on) {
+      $('#app').classList.toggle('show-detail', on);
+      if (on) { $('#detailScroll').scrollTop = 0; autoGrow(); }
+      else { const r = $(`.entry[data-date="${S.selectedDate}"]`); if (r) { r.scrollIntoView({ block: 'nearest' }); r.focus({ preventScroll: true }); } }
+    }
+    $('#backBtn').addEventListener('click', () => { flushNote(); setMobileDetail(false); });
+    $('#todayBtn').addEventListener('click', () => openEntry(todayKey()));
+    $('#prevDay').addEventListener('click', () => shiftDay(-1));
+    $('#nextDay').addEventListener('click', () => shiftDay(1));
+    $('#delEntry').addEventListener('click', deleteEntry);
+    $('#search').addEventListener('input', e => { S.q = e.target.value; renderList(); });
+
+    function renderEntry(resetNote) {
       const k = S.selectedDate, d = parseKey(k);
-      $('#dayDate').textContent = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-      const wk = $('#dayWeek');
-      wk.replaceChildren(`${d.toLocaleDateString('en-IN', { weekday: 'long' })}, ${d.getFullYear()}`);
-      if (k === todayKey()) wk.append(h('span', { class: 'today-tag', text: 'Aaj' }));
-      const items = S.diary[k] || [];
-      $('#dayCount').textContent = items.length ? plural(items.length, 'photo', 'photos') : 'Koi photo nahi';
-      const grid = $('#dayGrid');
+      $('#pageDate').textContent = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' });
+      const sub = $('#pageSub');
+      sub.replaceChildren(`${weekday(k)}, ${d.getFullYear()}`);
+      const rel = relLabel(k); if (rel) sub.append(h('span', { class: 'today-tag', text: rel }));
+      if (resetNote) { clearTimeout(noteTimer); noteDirty = false; setNoteValue(noteText(k)); }
+      else if (!noteDirty && $('#noteInput').value !== noteText(k)) setNoteValue(noteText(k));
+      $('#todayBtn').hidden = k === todayKey();
+      $('#delEntry').disabled = !(S.diary[k] || S.notes[k]);
+      renderPhotos();
+    }
+    function renderPhotos() {
+      if (whenFree(renderPhotos)) return;
+      const k = S.selectedDate, items = S.diary[k] || [], grid = $('#dayGrid');
+      $('#photoCount').textContent = items.length ? `(${items.length})` : '';
       grid.replaceChildren();
       if (!items.length) {
-        grid.append(emptyState('camera', 'Is din ki koi photo nahi hai', 'Camera ya Gallery button se photo add karein.'));
+        grid.append(h('div', { class: 'photo-drop' }, icon('images', 'regular'), h('span', { text: 'Is din ki koi photo nahi. Camera ya Gallery button se jodein.' })));
         return;
       }
       for (const it of items) {
@@ -1169,6 +1407,99 @@
         ));
       }
     }
+    function renderSideStat() {
+      const now = new Date(), pre = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
+      let photos = 0;
+      const days = new Set();
+      for (const [k, v] of Object.entries(S.diary)) if (k.startsWith(pre)) { photos += v.length; days.add(k); }
+      for (const k of Object.keys(S.notes)) if (k.startsWith(pre)) days.add(k);
+      const el = $('#sideStat');
+      el.replaceChildren(h('b', { text: plural(days.size, 'din', 'din') }), `Is mahine likhe gaye, ${plural(photos, 'photo', 'photos')} ke saath`);
+    }
+
+    // ---------- Note (apne aap save) ----------
+    let noteTimer = null, noteDirty = false, notePendingDate = null;
+    function autoGrow() { const n = $('#noteInput'); n.style.height = 'auto'; n.style.height = Math.max(n.scrollHeight, 96) + 'px'; }
+    function setNoteStatus(t, cls) { const s = $('#noteStatus'); s.textContent = t; s.className = 'note-status' + (cls ? ' ' + cls : ''); }
+    function setNoteValue(v) { $('#noteInput').value = v; autoGrow(); setNoteStatus(''); }
+    $('#noteInput').addEventListener('input', () => {
+      autoGrow(); noteDirty = true; notePendingDate = S.selectedDate;
+      setNoteStatus('Likh rahe hain...');
+      clearTimeout(noteTimer); noteTimer = setTimeout(flushNote, 900);
+    });
+    $('#noteInput').addEventListener('blur', () => flushNote());
+    window.addEventListener('resize', () => autoGrow());
+    async function flushNote() {
+      clearTimeout(noteTimer); noteTimer = null;
+      if (!noteDirty || !S.user || !notePendingDate) return;
+      const date = notePendingDate, uid = S.user.uid;
+      const text = $('#noteInput').value.replace(/\s+$/, '');
+      noteDirty = false;
+      if (date === S.selectedDate) setNoteStatus('Save ho raha hai...');
+      try {
+        const ref = db.ref(`diary_notes/${uid}/${date}`);
+        if (text.trim()) await ref.set({ text, ts: Date.now() }); else await ref.remove();
+        if (date === S.selectedDate && !noteDirty) setNoteStatus('Save ho gaya', 'ok');
+      } catch (e) {
+        if (date === S.selectedDate) { noteDirty = true; setNoteStatus('Save nahi hua: ' + e.message, 'err'); }
+        toast('Note save nahi hua: ' + e.message, 'error', 6000);
+      }
+    }
+
+    async function deleteEntry() {
+      const k = S.selectedDate, photos = S.diary[k] || [], hasNote = !!noteText(k);
+      if (!photos.length && !hasNote || !S.user) return;
+      const parts = [photos.length ? plural(photos.length, 'photo', 'photos') : null, hasNote ? 'note' : null].filter(Boolean).join(' aur ');
+      const ok = await openDialog({ title: `${longDate(k)} ki puri entry delete karein?`, message: `Is din ki ${parts} cloud se hamesha ke liye hat jayenge.`, okText: 'Entry delete karein', danger: true });
+      if (!ok || !S.user) return;
+      clearTimeout(noteTimer); noteDirty = false;
+      try {
+        await db.ref().update({ [`documents/${S.user.uid}/${k}`]: null, [`diary_notes/${S.user.uid}/${k}`]: null });
+        setNoteValue('');
+        Promise.allSettled(photos.map(p => delStorage(p.url)));
+        toast('Entry delete ho gayi', 'success');
+      } catch (e) { toast('Delete nahi hua: ' + e.message, 'error'); }
+    }
+
+    // ---------- Calendar sheet ----------
+    function viewMonth() { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + S.nav); return d; } // setDate(1) = 31 tareekh wala bug fix
+    function openCal() {
+      const d = parseKey(S.selectedDate), now = new Date();
+      S.nav = (d.getFullYear() - now.getFullYear()) * 12 + (d.getMonth() - now.getMonth());
+      closeMenu();
+      renderCalendar();
+      $('#calSheet').hidden = false;
+      setTimeout(() => { const c = $('#calGrid .selected') || $('#calGrid .cal-cell:not(.empty)'); if (c) c.focus(); }, 30);
+    }
+    function closeCal() { $('#calSheet').hidden = true; }
+    function renderCalendar() {
+      const d = viewMonth(), y = d.getFullYear(), m = d.getMonth();
+      $('#calMonth').textContent = d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+      const today = todayKey(), grid = $('#calGrid');
+      grid.replaceChildren();
+      let monthPhotos = 0, monthDays = 0;
+      for (let i = 0; i < first; i++) grid.append(h('div', { class: 'cal-cell empty', 'aria-hidden': 'true' }));
+      for (let dn = 1; dn <= days; dn++) {
+        const k = `${y}-${pad(m + 1)}-${pad(dn)}`;
+        const n = (S.diary[k] || []).length, has = n || !!S.notes[k];
+        if (has) { monthPhotos += n; monthDays++; }
+        const cls = ['cal-cell', k === S.selectedDate && 'selected', k === today && 'today', has && 'has', n > 3 && 'many'].filter(Boolean).join(' ');
+        grid.append(h('button', {
+          class: cls, type: 'button',
+          'aria-label': `${fmtDate(k)}${n ? `, ${plural(n, 'photo', 'photos')}` : ''}${S.notes[k] ? ', note' : ''}`,
+          'aria-pressed': k === S.selectedDate ? 'true' : 'false',
+          onclick: () => { closeCal(); openEntry(k); }
+        }, String(dn)));
+      }
+      $('#calMonthStat').textContent = monthDays ? `${plural(monthDays, 'din', 'din')}, ${plural(monthPhotos, 'photo', 'photos')}` : 'Is mahine koi entry nahi';
+    }
+    $('#calPrev').addEventListener('click', () => { S.nav--; renderCalendar(); });
+    $('#calNext').addEventListener('click', () => { S.nav++; renderCalendar(); });
+    $('#calToday').addEventListener('click', () => { closeCal(); openEntry(todayKey()); });
+    $('#calClose').addEventListener('click', closeCal);
+    $('#calSheet').addEventListener('click', e => { if (e.target.id === 'calSheet') closeCal(); });
+
     $('#btnCamera').addEventListener('click', () => $('#diaryCamera').click());
     $('#btnGallery').addEventListener('click', () => $('#diaryGallery').click());
     ['diaryCamera', 'diaryGallery'].forEach(id => $('#' + id).addEventListener('change', e => {
@@ -1295,22 +1626,36 @@
         return;
       }
 
+      if (!$('#calSheet').hidden) { if (k === 'Escape') { e.preventDefault(); closeCal(); } return; }
+
       const t = e.target;
-      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) {
+        if (k === 'Escape') t.blur();
+        if (k === 'ArrowDown' && t.id === 'search') { e.preventDefault(); const r = $('.entry'); if (r) r.focus(); }
+        return;
+      }
       if (e.altKey || e.ctrlKey || e.metaKey) return;
-      // Diary: ← → se pichhla/agla din, T se aaj
-      if (k === 'ArrowLeft' || k === 'ArrowRight') {
-        if (t.closest && t.closest('.thumb, .cal-cell, button')) return;
+      const inList = t.closest && t.closest('.entry');
+      if ((k === 'ArrowUp' || k === 'ArrowDown') && (inList || t === document.body)) {
         e.preventDefault();
-        const d = parseKey(S.selectedDate); d.setDate(d.getDate() + (k === 'ArrowRight' ? 1 : -1));
-        selectDate(dateKey(d));
-      } else if (k === 't' || k === 'T') selectDate(todayKey());
+        const keys = entryKeys(), i = keys.indexOf(S.selectedDate);
+        const n = i + (k === 'ArrowDown' ? 1 : -1); // list mein naye upar hain
+        if (n >= 0 && n < keys.length) { openEntry(keys[n], { focusRow: !isMobile() }); if (isMobile()) setMobileDetail(false); }
+      } else if (k === 'ArrowLeft' || k === 'ArrowRight') {
+        if (t.closest && t.closest('.thumb, button')) return;
+        e.preventDefault(); shiftDay(k === 'ArrowRight' ? 1 : -1);
+      } else if (k === 'Enter' && inList) { e.preventDefault(); openEntry(inList.dataset.date, { focusNote: true }); }
+      else if (k === 'n' || k === 'N') { e.preventDefault(); newEntry(); }
+      else if (k === 'c' || k === 'C') { e.preventDefault(); openCal(); }
+      else if (k === 't' || k === 'T') openEntry(todayKey());
+      else if (k === '/') { e.preventDefault(); $('#search').focus(); }
+      else if (k === 'Escape' && $('#app').classList.contains('show-detail')) setMobileDetail(false);
     });
 
     // =========================================================
     // 13. PASTE + DRAG & DROP (selected date mein photo)
     // =========================================================
-    function canDrop() { return S.user && !S.locked && !S.dialogOpen && !V.open; }
+    function canDrop() { return S.user && !S.locked && !S.dialogOpen && !V.open && $('#calSheet').hidden; }
     document.addEventListener('paste', e => {
       const files = Array.from((e.clipboardData && e.clipboardData.files) || []);
       if (!files.length || !canDrop()) return;
@@ -1329,7 +1674,11 @@
       });
     })();
 
-    window.addEventListener('beforeunload', e => { if (S.busy) { e.preventDefault(); e.returnValue = ''; } });
+    window.addEventListener('beforeunload', e => {
+      if (noteDirty) flushNote();
+      if (S.busy || noteDirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNote(); });
 
     // =========================================================
     // 17. PWA — service worker + install banner
